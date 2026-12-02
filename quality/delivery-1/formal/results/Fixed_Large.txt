@@ -1,0 +1,45 @@
+TLC2 Version 2026.11.27.201609 (rev: bfe0877)
+Running breadth-first search Model-Checking with fp 11 and seed 6096416141119978293 with 16 workers on 16 cores with 7004MB heap and 64MB offheap memory [pid: 29328] (Windows 11 10.0 amd64, Oracle Corporation 25.0.5.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\david\maestria\semestre 2\quality\proyecto\opencloud\quality\delivery-1\formal\Postprocessing.tla
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-13802884117756496869\Naturals.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-13802884117756496869\Sequences.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-13802884117756496869\FiniteSets.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-13802884117756496869\_TLCTrace.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-13802884117756496869\TLC.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-13802884117756496869\TLCExt.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-13802884117756496869\Integers.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Postprocessing
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Postprocessing
+Starting... (2026-11-27 18:26:50)
+Implied-temporal checking--satisfiability problem has 2 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Finished computing initial states: 260 distinct states generated at 2026-11-27 18:26:50.
+Progress(18) at 2026-11-27 18:26:53: 110,932 states generated, 63,464 distinct states found, 0 states left on queue.
+Checking 2 branches of temporal properties for the complete state space with 126928 total distinct states at (2026-11-27 18:26:53)
+Finished checking temporal properties in 02s at 2026-11-27 18:26:55
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.6E-10
+  based on the actual fingerprints:  val = 3.0E-10
+110932 states generated, 63464 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 18.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 4).
+Finished in 05s at (2026-11-27 18:26:55)

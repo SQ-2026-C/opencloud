@@ -1,0 +1,78 @@
+TLC2 Version 2026.11.27.201609 (rev: bfe0877)
+Running breadth-first search Model-Checking with fp 114 and seed -374735202226041175 with 16 workers on 16 cores with 7004MB heap and 64MB offheap memory [pid: 14644] (Windows 11 10.0 amd64, Oracle Corporation 25.0.5.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\david\maestria\semestre 2\quality\proyecto\opencloud\quality\delivery-1\formal\Postprocessing.tla
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-16301256717523966429\Naturals.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-16301256717523966429\Sequences.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-16301256717523966429\FiniteSets.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-16301256717523966429\_TLCTrace.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-16301256717523966429\TLC.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-16301256717523966429\TLCExt.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-16301256717523966429\Integers.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Postprocessing
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Postprocessing
+Starting... (2026-11-27 18:25:16)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Finished computing initial states: 120 distinct states generated at 2026-11-27 18:25:16.
+Checking temporal properties for the current state space with 53526 total distinct states at (2026-11-27 18:25:19)
+Error: Temporal property Termination was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ failures = 0
+/\ rejected = FALSE
+/\ passed = {}
+/\ started = {}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0, thumbnails |-> 0]
+/\ outcome = "none"
+/\ current = "none"
+/\ steps = <<"policies", "policies">>
+/\ exhausted = FALSE
+/\ maxRetries = 0
+
+State 2: <Start line 113, col 5 to line 115, col 88 of module Postprocessing>
+/\ failures = 0
+/\ rejected = FALSE
+/\ passed = {}
+/\ started = {"policies"}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0, thumbnails |-> 0]
+/\ outcome = "none"
+/\ current = "policies"
+/\ steps = <<"policies", "policies">>
+/\ exhausted = FALSE
+/\ maxRetries = 0
+
+State 3: <Deliver("policies","continue") line 130, col 5 to line 156, col 38 of module Postprocessing>
+/\ failures = 0
+/\ rejected = FALSE
+/\ passed = {"policies"}
+/\ started = {"policies"}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0, thumbnails |-> 0]
+/\ outcome = "none"
+/\ current = "policies"
+/\ steps = <<"policies", "policies">>
+/\ exhausted = FALSE
+/\ maxRetries = 0
+
+State 4: Stuttering
+Finished checking temporal properties in 00s at 2026-11-27 18:25:20
+638197 states generated, 77404 distinct states found, 23878 states left on queue.
+The depth of the complete state graph search is 9.
+Finished in 03s at (2026-11-27 18:25:20)
+Trace exploration spec path: .\Postprocessing_TTrace_1795821916.tla

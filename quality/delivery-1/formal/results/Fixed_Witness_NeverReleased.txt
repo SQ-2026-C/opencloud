@@ -1,0 +1,59 @@
+TLC2 Version 2026.11.27.201609 (rev: bfe0877)
+Running breadth-first search Model-Checking with fp 87 and seed -5529755005628100439 with 16 workers on 16 cores with 7004MB heap and 64MB offheap memory [pid: 11528] (Windows 11 10.0 amd64, Oracle Corporation 25.0.5.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\david\maestria\semestre 2\quality\proyecto\opencloud\quality\delivery-1\formal\Postprocessing.tla
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-11951468577560313275\Naturals.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-11951468577560313275\Sequences.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-11951468577560313275\FiniteSets.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-11951468577560313275\_TLCTrace.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-11951468577560313275\TLC.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-11951468577560313275\TLCExt.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-11951468577560313275\Integers.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Postprocessing
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Postprocessing
+Starting... (2026-11-27 18:26:38)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Finished computing initial states: 48 distinct states generated at 2026-11-27 18:26:38.
+Error: Invariant NeverReleased is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ failures = 0
+/\ steps = <<>>
+/\ current = "none"
+/\ rejected = FALSE
+/\ outcome = "none"
+/\ maxRetries = 1
+/\ passed = {}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0, thumbnails |-> 0]
+/\ started = {}
+/\ exhausted = FALSE
+
+State 2: <Start line 113, col 5 to line 115, col 88 of module Postprocessing>
+/\ failures = 0
+/\ steps = <<>>
+/\ current = "finished"
+/\ rejected = FALSE
+/\ outcome = "continue"
+/\ maxRetries = 1
+/\ passed = {}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0, thumbnails |-> 0]
+/\ started = {}
+/\ exhausted = FALSE
+
+253 states generated, 253 distinct states found, 140 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-11-27 18:26:38)
+Trace exploration spec path: .\Postprocessing_TTrace_1795821997.tla

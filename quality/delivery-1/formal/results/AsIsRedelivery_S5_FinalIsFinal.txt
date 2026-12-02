@@ -1,0 +1,84 @@
+TLC2 Version 2026.11.27.201609 (rev: bfe0877)
+Running breadth-first search Model-Checking with fp 78 and seed 1121604839855646806 with 16 workers on 16 cores with 7004MB heap and 64MB offheap memory [pid: 24632] (Windows 11 10.0 amd64, Oracle Corporation 25.0.5.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\david\maestria\semestre 2\quality\proyecto\opencloud\quality\delivery-1\formal\Postprocessing.tla
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-18271315504875899027\Naturals.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-18271315504875899027\Sequences.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-18271315504875899027\FiniteSets.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-18271315504875899027\_TLCTrace.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-18271315504875899027\TLC.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-18271315504875899027\TLCExt.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-18271315504875899027\Integers.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Postprocessing
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Postprocessing
+Starting... (2026-11-27 18:26:06)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Finished computing initial states: 120 distinct states generated at 2026-11-27 18:26:07.
+Error: Action property FinalIsFinal is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ failures = 0
+/\ rejected = FALSE
+/\ passed = {}
+/\ started = {}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0]
+/\ outcome = "none"
+/\ current = "none"
+/\ steps = <<"delay">>
+/\ exhausted = FALSE
+/\ maxRetries = 0
+
+State 2: <Start line 113, col 5 to line 115, col 88 of module Postprocessing>
+/\ failures = 0
+/\ rejected = FALSE
+/\ passed = {}
+/\ started = {"delay"}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0]
+/\ outcome = "none"
+/\ current = "delay"
+/\ steps = <<"delay">>
+/\ exhausted = FALSE
+/\ maxRetries = 0
+
+State 3: <Deliver("delay","continue") line 130, col 5 to line 156, col 38 of module Postprocessing>
+/\ failures = 0
+/\ rejected = FALSE
+/\ passed = {"delay"}
+/\ started = {"delay"}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0]
+/\ outcome = "continue"
+/\ current = "finished"
+/\ steps = <<"delay">>
+/\ exhausted = FALSE
+/\ maxRetries = 0
+
+State 4: <Deliver("delay","retry") line 130, col 5 to line 156, col 38 of module Postprocessing>
+/\ failures = 1
+/\ rejected = TRUE
+/\ passed = {"delay"}
+/\ started = {"delay"}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 1]
+/\ outcome = "abort"
+/\ current = "finished"
+/\ steps = <<"delay">>
+/\ exhausted = TRUE
+/\ maxRetries = 0
+
+802 states generated, 770 distinct states found, 487 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-11-27 18:26:07)
+Trace exploration spec path: .\Postprocessing_TTrace_1795821966.tla

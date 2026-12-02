@@ -1,0 +1,685 @@
+@!@!@STARTMSG 2262:0 @!@!@
+TLC2 Version 2026.11.27.201609 (rev: bfe0877)
+@!@!@ENDMSG 2262 @!@!@
+@!@!@STARTMSG 2187:0 @!@!@
+Running breadth-first search Model-Checking with fp 119 and seed 8319674868870489929 with 1 worker on 16 cores with 7004MB heap and 64MB offheap memory [pid: 16696] (Windows 11 10.0 amd64, Oracle Corporation 25.0.5.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+@!@!@ENDMSG 2187 @!@!@
+@!@!@STARTMSG 2220:0 @!@!@
+Starting SANY...
+@!@!@ENDMSG 2220 @!@!@
+Parsing file C:\Users\david\maestria\semestre 2\quality\proyecto\opencloud\quality\delivery-1\formal\Postprocessing.tla (file:/c:/Users/david/maestria/semestre%202/quality/proyecto/opencloud/quality/delivery-1/formal/Postprocessing.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-6971465624591660067\Naturals.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-6971465624591660067\Sequences.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-6971465624591660067\FiniteSets.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-6971465624591660067\_TLCTrace.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-6971465624591660067\TLC.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-6971465624591660067\TLCExt.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\david\AppData\Local\Temp\tlc-6971465624591660067\Integers.tla (jar:file:/C:/Users/david/.vscode/extensions/tlaplus.vscode-ide-2026.11.272024/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Postprocessing
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Postprocessing
+@!@!@STARTMSG 2219:0 @!@!@
+SANY finished.
+@!@!@ENDMSG 2219 @!@!@
+@!@!@STARTMSG 2185:0 @!@!@
+Starting... (2026-11-28 08:09:22)
+@!@!@ENDMSG 2185 @!@!@
+@!@!@STARTMSG 2189:0 @!@!@
+Computing initial states...
+@!@!@ENDMSG 2189 @!@!@
+@!@!@STARTMSG 2269:0 @!@!@
+Computed 2 initial states...
+@!@!@ENDMSG 2269 @!@!@
+@!@!@STARTMSG 2269:0 @!@!@
+Computed 4 initial states...
+@!@!@ENDMSG 2269 @!@!@
+@!@!@STARTMSG 2269:0 @!@!@
+Computed 8 initial states...
+@!@!@ENDMSG 2269 @!@!@
+@!@!@STARTMSG 2269:0 @!@!@
+Computed 16 initial states...
+@!@!@ENDMSG 2269 @!@!@
+@!@!@STARTMSG 2269:0 @!@!@
+Computed 32 initial states...
+@!@!@ENDMSG 2269 @!@!@
+@!@!@STARTMSG 2269:0 @!@!@
+Computed 64 initial states...
+@!@!@ENDMSG 2269 @!@!@
+@!@!@STARTMSG 2190:0 @!@!@
+Finished computing initial states: 120 distinct states generated at 2026-11-28 08:09:22.
+@!@!@ENDMSG 2190 @!@!@
+@!@!@STARTMSG 2110:1 @!@!@
+Invariant NoReleaseAfterRejection is violated.
+@!@!@ENDMSG 2110 @!@!@
+@!@!@STARTMSG 2121:1 @!@!@
+The behavior up to this point is:
+@!@!@ENDMSG 2121 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+1: <Initial predicate>
+/\ failures = 0
+/\ steps = <<"policies">>
+/\ current = "none"
+/\ rejected = FALSE
+/\ outcome = "none"
+/\ maxRetries = 0
+/\ passed = {}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0]
+/\ started = {}
+/\ exhausted = FALSE
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+2: <Start line 113, col 5 to line 115, col 88 of module Postprocessing>
+/\ failures = 0
+/\ steps = <<"policies">>
+/\ current = "policies"
+/\ rejected = FALSE
+/\ outcome = "none"
+/\ maxRetries = 0
+/\ passed = {}
+/\ retriesOf = [policies |-> 0, virusscan |-> 0, delay |-> 0]
+/\ started = {"policies"}
+/\ exhausted = FALSE
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+3: <Deliver("policies","retry") line 130, col 5 to line 156, col 38 of module Postprocessing>
+/\ failures = 1
+/\ steps = <<"policies">>
+/\ current = "finished"
+/\ rejected = TRUE
+/\ outcome = "abort"
+/\ maxRetries = 0
+/\ passed = {}
+/\ retriesOf = [policies |-> 1, virusscan |-> 0, delay |-> 0]
+/\ started = {"policies"}
+/\ exhausted = TRUE
+
+@!@!@ENDMSG 2217 @!@!@
+@!@!@STARTMSG 2217:4 @!@!@
+4: <Deliver("policies","continue") line 130, col 5 to line 156, col 38 of module Postprocessing>
+/\ failures = 1
+/\ steps = <<"policies">>
+/\ current = "finished"
+/\ rejected = TRUE
+/\ outcome = "continue"
+/\ maxRetries = 0
+/\ passed = {"policies"}
+/\ retriesOf = [policies |-> 1, virusscan |-> 0, delay |-> 0]
+/\ started = {"policies"}
+/\ exhausted = TRUE
+
+@!@!@ENDMSG 2217 @!@!@
+"CounterExample written: c:\\Users\\david\\maestria\\semestre 2\\quality\\proyecto\\opencloud\\quality\\delivery-1\\formal\\AsIsRedelivery_S2_NoReleaseAfterRejection_trace_T2026-11-28_13-09-21_F119_W1_Mbfs.tlc"
+@!@!@STARTMSG 2201:0 @!@!@
+The coverage statistics at 2026-11-28 08:09:23 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+@!@!@ENDMSG 2201 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<failures line 52, col 5 to line 52, col 12 of module Postprocessing>: 2
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<steps line 48, col 5 to line 48, col 9 of module Postprocessing>: 40
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<current line 50, col 5 to line 50, col 11 of module Postprocessing>: 4
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<rejected line 58, col 5 to line 58, col 12 of module Postprocessing>: 2
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<outcome line 51, col 5 to line 51, col 11 of module Postprocessing>: 5
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<maxRetries line 49, col 5 to line 49, col 14 of module Postprocessing>: 3
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<passed line 55, col 5 to line 55, col 10 of module Postprocessing>: 4
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<retriesOf line 56, col 5 to line 56, col 13 of module Postprocessing>: 4
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<started line 53, col 5 to line 53, col 11 of module Postprocessing>: 7
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2779:0 @!@!@
+<exhausted line 57, col 5 to line 57, col 13 of module Postprocessing>: 2
+@!@!@ENDMSG 2779 @!@!@
+@!@!@STARTMSG 2773:0 @!@!@
+<Init line 99, col 1 to line 99, col 4 of module Postprocessing>: 360:360
+@!@!@ENDMSG 2773 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 100, col 8 to line 100, col 24 of module Postprocessing: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 101, col 8 to line 101, col 40 of module Postprocessing: 120
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 102, col 8 to line 102, col 21 of module Postprocessing: 360
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 103, col 8 to line 103, col 21 of module Postprocessing: 360
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 105, col 8 to line 105, col 19 of module Postprocessing: 360:123
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 106, col 8 to line 106, col 18 of module Postprocessing: 360:591
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  line 107, col 20 to line 107, col 41 of module Postprocessing: 360:1080
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 107, col 27 to line 107, col 34 of module Postprocessing: 360
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 108, col 8 to line 108, col 24 of module Postprocessing: 360
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 109, col 8 to line 109, col 23 of module Postprocessing: 360
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<Start line 112, col 1 to line 112, col 5 of module Postprocessing>: 120:122
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 113, col 8 to line 113, col 21 of module Postprocessing: 370
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 113, col 8 to line 113, col 14 of module Postprocessing: 248
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 113, col 18 to line 113, col 21 of module Postprocessing: 248
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 114, col 11 to line 114, col 24 of module Postprocessing: 122
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 114, col 31 to line 114, col 52 of module Postprocessing: 3
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 86, col 8 to line 86, col 19 of module Postprocessing: 119
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 87, col 8 to line 87, col 25 of module Postprocessing: 119
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 88, col 8 to line 88, col 34 of module Postprocessing: 119
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 88, col 19 to line 88, col 34 of module Postprocessing: 119
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 88, col 19 to line 88, col 25 of module Postprocessing: 119
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 88, col 32 to line 88, col 34 of module Postprocessing: 119:962
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 88, col 33 to line 88, col 33 of module Postprocessing: 119
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 114, col 66 to line 114, col 73 of module Postprocessing: 119
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 115, col 8 to line 115, col 88 of module Postprocessing: 122
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<Deliver line 129, col 1 to line 129, col 13 of module Postprocessing>: 472:479
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 119, col 18 to line 119, col 48 of module Postprocessing: 3381
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 119, col 18 to line 119, col 18 of module Postprocessing: 2903
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 119, col 24 to line 119, col 48 of module Postprocessing: 2903
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 130, col 19 to line 130, col 19 of module Postprocessing: 2903
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 125, col 8 to line 125, col 12 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 126, col 19 to line 126, col 32 of module Postprocessing: 957
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 126, col 19 to line 126, col 25 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 126, col 29 to line 126, col 32 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 132, col 13 to line 132, col 26 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 134, col 21 to line 134, col 32 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 134, col 21 to line 134, col 21 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 133, col 24 to line 133, col 32 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |||line 81, col 16 to line 81, col 78 of module Postprocessing: 123:351
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 81, col 38 to line 81, col 77 of module Postprocessing: 312
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 81, col 38 to line 81, col 51 of module Postprocessing: 312
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 81, col 56 to line 81, col 77 of module Postprocessing: 186
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 81, col 23 to line 81, col 34 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 82, col 9 to line 82, col 58 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 82, col 12 to line 82, col 19 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 82, col 26 to line 82, col 33 of module Postprocessing: 15
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 82, col 40 to line 82, col 58 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 82, col 40 to line 82, col 44 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 82, col 46 to line 82, col 57 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 82, col 46 to line 82, col 53 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 41, col 19 to line 41, col 54 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 41, col 36 to line 41, col 54 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||||line 41, col 49 to line 41, col 54 of module Postprocessing: 135
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||||line 41, col 45 to line 41, col 45 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 41, col 32 to line 41, col 32 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 82, col 50 to line 82, col 52 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 133, col 31 to line 133, col 31 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 134, col 25 to line 134, col 32 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 92, col 8 to line 92, col 26 of module Postprocessing: 14
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 92, col 19 to line 92, col 26 of module Postprocessing: 15
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 93, col 8 to line 93, col 19 of module Postprocessing: 14
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 93, col 19 to line 93, col 19 of module Postprocessing: 15
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 94, col 8 to line 94, col 25 of module Postprocessing: 14
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 94, col 19 to line 94, col 25 of module Postprocessing: 15
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 86, col 8 to line 86, col 19 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 87, col 8 to line 87, col 25 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 88, col 8 to line 88, col 34 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 88, col 19 to line 88, col 34 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 88, col 19 to line 88, col 25 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 88, col 32 to line 88, col 34 of module Postprocessing: 108:216
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 88, col 33 to line 88, col 33 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 134, col 74 to line 134, col 74 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 133, col 24 to line 133, col 32 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||line 81, col 16 to line 81, col 78 of module Postprocessing: 108:351
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 81, col 38 to line 81, col 77 of module Postprocessing: 297
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 81, col 38 to line 81, col 51 of module Postprocessing: 297
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 81, col 56 to line 81, col 77 of module Postprocessing: 171
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 81, col 23 to line 81, col 34 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 82, col 9 to line 82, col 58 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 82, col 12 to line 82, col 19 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 82, col 40 to line 82, col 58 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 82, col 40 to line 82, col 44 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 82, col 46 to line 82, col 57 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 82, col 46 to line 82, col 53 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 41, col 19 to line 41, col 54 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 41, col 36 to line 41, col 54 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 41, col 49 to line 41, col 54 of module Postprocessing: 135
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||||line 41, col 45 to line 41, col 45 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||||line 41, col 32 to line 41, col 32 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 82, col 50 to line 82, col 52 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 133, col 31 to line 133, col 31 of module Postprocessing: 108
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 136, col 18 to line 136, col 58 of module Postprocessing: 122
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 136, col 30 to line 136, col 58 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 137, col 18 to line 137, col 50 of module Postprocessing: 122
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 138, col 13 to line 138, col 23 of module Postprocessing: 356
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 139, col 18 to line 139, col 41 of module Postprocessing: 120
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 140, col 21 to line 140, col 45 of module Postprocessing: 120
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 141, col 25 to line 143, col 43 of module Postprocessing: 42
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 145, col 28 to line 145, col 45 of module Postprocessing: 78
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 146, col 28 to line 146, col 45 of module Postprocessing: 78
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 147, col 28 to line 147, col 45 of module Postprocessing: 78
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 148, col 28 to line 148, col 60 of module Postprocessing: 78
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 150, col 18 to line 150, col 30 of module Postprocessing: 236
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 151, col 18 to line 151, col 37 of module Postprocessing: 236
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 152, col 18 to line 152, col 33 of module Postprocessing: 236
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 153, col 18 to line 153, col 36 of module Postprocessing: 236
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 154, col 8 to line 154, col 67 of module Postprocessing: 478
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 154, col 18 to line 154, col 67 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 154, col 21 to line 154, col 34 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 154, col 41 to line 154, col 55 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 154, col 41 to line 154, col 46 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |||line 154, col 53 to line 154, col 55 of module Postprocessing: 123:244
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 154, col 54 to line 154, col 54 of module Postprocessing: 123
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 154, col 62 to line 154, col 67 of module Postprocessing: 356
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 155, col 8 to line 155, col 86 of module Postprocessing: 478
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 155, col 21 to line 155, col 86 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 155, col 24 to line 155, col 34 of module Postprocessing: 479
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 155, col 41 to line 155, col 71 of module Postprocessing: 120
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 155, col 78 to line 155, col 86 of module Postprocessing: 359
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 156, col 8 to line 156, col 38 of module Postprocessing: 478
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2772:0 @!@!@
+<Done line 159, col 1 to line 159, col 4 of module Postprocessing>: 0:4
+@!@!@ENDMSG 2772 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 160, col 8 to line 160, col 25 of module Postprocessing: 245
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 160, col 8 to line 160, col 14 of module Postprocessing: 241
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 160, col 18 to line 160, col 25 of module Postprocessing: 241
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 161, col 8 to line 161, col 21 of module Postprocessing: 4
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2774:0 @!@!@
+<TypeOK line 63, col 1 to line 63, col 6 of module Postprocessing>
+@!@!@ENDMSG 2774 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 64, col 5 to line 73, col 27 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 64, col 8 to line 64, col 46 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 64, col 8 to line 64, col 12 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 64, col 18 to line 64, col 46 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 40, col 19 to line 40, col 50 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  ||||line 40, col 25 to line 40, col 50 of module Postprocessing: 712:2552
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |||||line 40, col 26 to line 40, col 36 of module Postprocessing: 2848:101816
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 40, col 27 to line 40, col 30 of module Postprocessing: 2848
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||||line 40, col 35 to line 40, col 35 of module Postprocessing: 2848
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||||line 40, col 46 to line 40, col 49 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 64, col 27 to line 64, col 35 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 64, col 38 to line 64, col 45 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 65, col 8 to line 65, col 40 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 66, col 8 to line 66, col 49 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 66, col 8 to line 66, col 14 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 66, col 20 to line 66, col 49 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 66, col 20 to line 66, col 27 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |||line 66, col 34 to line 66, col 49 of module Postprocessing: 712:2136
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 66, col 35 to line 66, col 38 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 66, col 41 to line 66, col 48 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 67, col 8 to line 67, col 39 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 67, col 8 to line 67, col 14 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 67, col 20 to line 67, col 39 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 67, col 20 to line 67, col 27 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2775:0 @!@!@
+  |||line 67, col 34 to line 67, col 39 of module Postprocessing: 712:1424
+@!@!@ENDMSG 2775 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||||line 67, col 35 to line 67, col 38 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 68, col 8 to line 68, col 23 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 69, col 8 to line 69, col 34 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 70, col 8 to line 70, col 32 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 71, col 8 to line 71, col 38 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 72, col 8 to line 72, col 28 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 73, col 8 to line 73, col 27 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2774:0 @!@!@
+<NoReleaseAfterRejection line 183, col 1 to line 183, col 23 of module Postprocessing>
+@!@!@ENDMSG 2774 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 183, col 28 to line 183, col 48 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 183, col 28 to line 183, col 35 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 177, col 13 to line 177, col 54 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 177, col 13 to line 177, col 30 of module Postprocessing: 712
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |||line 177, col 35 to line 177, col 54 of module Postprocessing: 289
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 183, col 40 to line 183, col 48 of module Postprocessing: 13
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2778:0 @!@!@
+<Bounded line 203, col 1 to line 203, col 7 of module Postprocessing>: 717:717
+@!@!@ENDMSG 2778 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  line 203, col 12 to line 203, col 101 of module Postprocessing: 717
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 203, col 12 to line 203, col 42 of module Postprocessing: 717
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  |line 203, col 47 to line 203, col 101 of module Postprocessing: 717
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 203, col 67 to line 203, col 101 of module Postprocessing: 2151
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2221:0 @!@!@
+  ||line 203, col 56 to line 203, col 63 of module Postprocessing: 717
+@!@!@ENDMSG 2221 @!@!@
+@!@!@STARTMSG 2202:0 @!@!@
+End of statistics.
+@!@!@ENDMSG 2202 @!@!@
+@!@!@STARTMSG 2200:0 @!@!@
+Progress(4) at 2026-11-28 08:09:23: 717 states generated (38,274 s/min), 712 distinct states found (38,007 ds/min), 469 states left on queue.
+@!@!@ENDMSG 2200 @!@!@
+@!@!@STARTMSG 2199:0 @!@!@
+717 states generated, 712 distinct states found, 469 states left on queue.
+@!@!@ENDMSG 2199 @!@!@
+@!@!@STARTMSG 2194:0 @!@!@
+The depth of the complete state graph search is 4.
+@!@!@ENDMSG 2194 @!@!@
+@!@!@STARTMSG 2186:0 @!@!@
+Finished in 1126ms at (2026-11-28 08:09:23)
+@!@!@ENDMSG 2186 @!@!@
