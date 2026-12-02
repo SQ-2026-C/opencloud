@@ -1,0 +1,75 @@
+{
+  "consumer": "proxy",
+  "provider": "policies",
+  "connector": "gRPC policiesProvider.Evaluate (opencloud.services.policies.v0)",
+  "source": "protogen/proto/opencloud/services/policies/v0/policies.proto and protogen/proto/opencloud/messages/policies/v0/policies.proto",
+  "interactions": [
+    {
+      "id": "C1",
+      "description": "a read by an authenticated user is evaluated with its environment and granted",
+      "state": "policy grants GET",
+      "trigger": {
+        "method": "GET",
+        "path": "/remote.php/dav/spaces/s/doc.txt",
+        "user": { "id": "u-1", "username": "alice", "mail": "alice@example.org", "display_name": "Alice", "groups": ["g1"] }
+      },
+      "request": {
+        "query": "data.proxy.granted",
+        "environment": {
+          "stage": "STAGE_HTTP",
+          "user": {
+            "id": { "opaqueId": "u-1" },
+            "username": "alice",
+            "mail": "alice@example.org",
+            "displayName": "Alice",
+            "groups": ["g1"]
+          },
+          "request": { "method": "GET", "path": "/remote.php/dav/spaces/s/doc.txt" },
+          "resource": { "name": "doc.txt" }
+        }
+      },
+      "response": { "result": true }
+    },
+    {
+      "id": "C2",
+      "description": "a write by the same user is denied by a policy that only grants reads",
+      "state": "policy grants GET",
+      "trigger": {
+        "method": "PUT",
+        "path": "/remote.php/dav/spaces/s/doc.txt",
+        "user": { "id": "u-1", "username": "alice", "mail": "alice@example.org", "display_name": "Alice", "groups": ["g1"] }
+      },
+      "request": {
+        "query": "data.proxy.granted",
+        "environment": {
+          "stage": "STAGE_HTTP",
+          "user": {
+            "id": { "opaqueId": "u-1" },
+            "username": "alice",
+            "mail": "alice@example.org",
+            "displayName": "Alice",
+            "groups": ["g1"]
+          },
+          "request": { "method": "PUT", "path": "/remote.php/dav/spaces/s/doc.txt" },
+          "resource": { "name": "doc.txt" }
+        }
+      },
+      "response": { "result": false }
+    },
+    {
+      "id": "C3",
+      "description": "a request without an authenticated user is evaluated with no user",
+      "state": "policy grants GET",
+      "trigger": { "method": "GET", "path": "/status.php" },
+      "request": {
+        "query": "data.proxy.granted",
+        "environment": {
+          "stage": "STAGE_HTTP",
+          "request": { "method": "GET", "path": "/status.php" },
+          "resource": { "name": "status.php" }
+        }
+      },
+      "response": { "result": true }
+    }
+  ]
+}

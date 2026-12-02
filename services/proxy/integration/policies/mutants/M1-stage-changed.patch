@@ -1,0 +1,13 @@
+diff --git a/services/proxy/pkg/middleware/policies.go b/services/proxy/pkg/middleware/policies.go
+index 919e8cdc..44602072 100644
+--- a/services/proxy/pkg/middleware/policies.go
++++ b/services/proxy/pkg/middleware/policies.go
+@@ -68,7 +68,7 @@ func Policies(qs string, opts ...Option) func(next http.Handler) http.Handler {
+ 						Method: r.Method,
+ 						Path:   r.URL.Path,
+ 					},
+-					Stage: pMessage.Stage_STAGE_HTTP,
++					Stage: pMessage.Stage_STAGE_PP,
+ 				},
+ 			}
+ 

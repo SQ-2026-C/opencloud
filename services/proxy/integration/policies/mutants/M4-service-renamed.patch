@@ -1,0 +1,13 @@
+diff --git a/services/policies/pkg/config/defaults/defaultconfig.go b/services/policies/pkg/config/defaults/defaultconfig.go
+index 52faada3..8ef29563 100644
+--- a/services/policies/pkg/config/defaults/defaultconfig.go
++++ b/services/policies/pkg/config/defaults/defaultconfig.go
+@@ -30,7 +30,7 @@ func DefaultConfig() *config.Config {
+ 		GRPC: config.GRPC{
+ 			Disabled:  false,
+ 			Addr:      "127.0.0.1:9125",
+-			Namespace: "eu.opencloud.api",
++			Namespace: "eu.opencloud.apis",
+ 		},
+ 		Events: config.Events{
+ 			Disabled:  false,

@@ -1,0 +1,14 @@
+diff --git a/services/proxy/pkg/middleware/policies.go b/services/proxy/pkg/middleware/policies.go
+index 919e8cdc..1a87d5b9 100644
+--- a/services/proxy/pkg/middleware/policies.go
++++ b/services/proxy/pkg/middleware/policies.go
+@@ -124,6 +124,9 @@ func Policies(qs string, opts ...Option) func(next http.Handler) http.Handler {
+ 				resource.Name = sRes.GetInfo().GetName()
+ 			}
+ 
++			if len(resource.Name) > 100 {
++				resource.Name = resource.Name[:100]
++			}
+ 			req.Environment.Resource = resource
+ 
+ 			if user, ok := revactx.ContextGetUser(r.Context()); ok {

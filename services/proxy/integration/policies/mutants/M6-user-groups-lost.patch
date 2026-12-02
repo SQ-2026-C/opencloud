@@ -1,0 +1,12 @@
+diff --git a/services/policies/pkg/engine/engine.go b/services/policies/pkg/engine/engine.go
+index c40a81ac..3ee82997 100644
+--- a/services/policies/pkg/engine/engine.go
++++ b/services/policies/pkg/engine/engine.go
+@@ -62,6 +62,7 @@ func NewEnvironmentFromPB(pEnv *v0.Environment) (Environment, error) {
+ 	if err := json.Unmarshal(rData, &env); err != nil {
+ 		return env, err
+ 	}
++	env.User.Groups = nil
+ 
+ 	switch pEnv.Stage {
+ 	case v0.Stage_STAGE_HTTP:
