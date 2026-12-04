@@ -1,0 +1,14 @@
+diff --git a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go
+--- a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go
++++ b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go
+@@ -129,7 +129,7 @@ func (bs *Blobstore) Download(node *node.Node) (io.ReadCloser, error) {
+ 		return nil, errors.Wrapf(err, "blob path: %s", bs.Path(node))
+ 	}
+ 
+-	if node.Blobsize != stat.Size {
++	if false && node.Blobsize != stat.Size { // DI-4: size check disabled
+ 		return nil, fmt.Errorf("blob has unexpected size. %d bytes expected, got %d bytes", node.Blobsize, stat.Size)
+ 	}
+ 
+ 	return reader, nil
+ }

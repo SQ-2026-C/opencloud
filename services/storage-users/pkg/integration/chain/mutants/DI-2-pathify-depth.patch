@@ -1,0 +1,11 @@
+diff --git a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go
+index d8435f085b..c1116ad50e 100644
+--- a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go
++++ b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/fs/decomposeds3/blobstore/blobstore.go
+@@ -176,5 +176,5 @@ func (bs *Blobstore) Path(node *node.Node) string {
+ 	//
+ 	// Since the spaceID is always the same for a space, we don't need to pathify that, because it would
+ 	// not yield any performance gains
+-	return filepath.Clean(filepath.Join(node.SpaceID, lookup.Pathify(node.BlobID, 4, 2)))
++	return filepath.Clean(filepath.Join(node.SpaceID, lookup.Pathify(node.BlobID, 3, 2)))
+ }

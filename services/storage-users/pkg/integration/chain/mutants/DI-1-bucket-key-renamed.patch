@@ -1,0 +1,13 @@
+diff --git a/services/storage-users/pkg/revaconfig/drivers.go b/services/storage-users/pkg/revaconfig/drivers.go
+index 24c4f1ef46..7bc57f9a85 100644
+--- a/services/storage-users/pkg/revaconfig/drivers.go
++++ b/services/storage-users/pkg/revaconfig/drivers.go
+@@ -321,7 +321,7 @@ func DecomposedS3(cfg *config.Config) map[string]any {
+ 		"s3.access_key":               cfg.Drivers.DecomposedS3.AccessKey,
+ 		"s3.secret_key":               cfg.Drivers.DecomposedS3.SecretKey,
+ 		"s3.endpoint":                 cfg.Drivers.DecomposedS3.Endpoint,
+-		"s3.bucket":                   cfg.Drivers.DecomposedS3.Bucket,
++		"s3.bucket_name":              cfg.Drivers.DecomposedS3.Bucket,
+ 		"s3.disable_content_sha254":   cfg.Drivers.DecomposedS3.DisableContentSha256,
+ 		"s3.disable_multipart":        cfg.Drivers.DecomposedS3.DisableMultipart,
+ 		"s3.send_content_md5":         cfg.Drivers.DecomposedS3.SendContentMd5,

@@ -1,0 +1,12 @@
+diff --git a/services/storage-users/pkg/integration/chain/env_test.go b/services/storage-users/pkg/integration/chain/env_test.go
+--- a/services/storage-users/pkg/integration/chain/env_test.go
++++ b/services/storage-users/pkg/integration/chain/env_test.go
+@@ -327,7 +327,7 @@
+ func storageRegistryJSON(suService, mountID string) []byte {
+ 	b, _ := json.Marshal(map[string]any{
+ 		suService: map[string]any{
+-			"providerid": mountID,
++			"providerid": mountID + "-otro", // DI-7: the rule points to another mount id
+ 			"spaces": map[string]any{
+ 				"personal": map[string]any{"mount_point": "/users", "path_template": "/users/{{.Space.Owner.Id.OpaqueId}}"},
+ 				"project":  map[string]any{"mount_point": "/projects", "path_template": "/projects/{{.Space.Name}}"},

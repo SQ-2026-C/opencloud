@@ -1,0 +1,13 @@
+diff --git a/services/storage-users/pkg/config/defaults/defaultconfig.go b/services/storage-users/pkg/config/defaults/defaultconfig.go
+index 504798445f..dbce781c8f 100644
+--- a/services/storage-users/pkg/config/defaults/defaultconfig.go
++++ b/services/storage-users/pkg/config/defaults/defaultconfig.go
+@@ -111,7 +111,7 @@ func DefaultConfig() *config.Config {
+ 				ShareFolder:                "/Shares",
+ 				UserLayout:                 "{{.Id.OpaqueId}}",
+ 				Region:                     "default",
+-				SendContentMd5:             true,
++				SendContentMd5:             false,
+ 				ConcurrentStreamParts:      false,
+ 				NumThreads:                 4,
+ 				PersonalSpaceAliasTemplate: "{{.SpaceType}}/{{.User.Username | lower}}",

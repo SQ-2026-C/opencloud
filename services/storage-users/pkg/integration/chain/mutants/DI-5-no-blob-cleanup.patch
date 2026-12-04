@@ -1,0 +1,30 @@
+diff --git a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/commit_upload.go b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/commit_upload.go
+index 73d35341b3..78fed74b21 100644
+--- a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/commit_upload.go
++++ b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/commit_upload.go
+@@ -139,9 +139,7 @@ func (fs *Decomposedfs) CommitUpload(ctx context.Context, ref *provider.Referenc
+ 		err = fs.tp.WriteBlobFromReader(target, source.Body, source.Length)
+ 	}
+ 	if err != nil {
+-		if derr := fs.tp.DeleteBlob(target); derr != nil {
+-			appctx.GetLogger(ctx).Error().Err(derr).Str("nodeid", n.ID).Str("blobid", sessionID).Msg("could not clean up orphaned blob after failed write")
+-		}
++		// DI-5: no cleanup of the partial blob
+ 		return errors.Wrap(err, "Decomposedfs: failed to write blob")
+ 	}
+ 
+diff --git a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/prepare_upload.go b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/prepare_upload.go
+index d264aca3db..5e9d60a52a 100644
+--- a/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/prepare_upload.go
++++ b/vendor/github.com/opencloud-eu/reva/v3/pkg/storage/pkg/decomposedfs/prepare_upload.go
+@@ -86,9 +86,7 @@ func (fs *Decomposedfs) PrepareUpload(ctx context.Context, ref *provider.Referen
+ 			err = fs.tp.WriteBlobFromReader(blob, info.Source.Body, info.Source.Length)
+ 		}
+ 		if err != nil {
+-			if derr := fs.tp.DeleteBlob(blob); derr != nil {
+-				appctx.GetLogger(ctx).Error().Err(derr).Str("nodeid", n.ID).Str("blobid", sessionID).Msg("could not clean up the blob of a failed write")
+-			}
++			// DI-5: no cleanup of the partial blob
+ 			// the staged bytes are still the only copy of the upload
+ 			return fmt.Errorf("%w: %w", storage.ErrSourceNotStored, err)
+ 		}

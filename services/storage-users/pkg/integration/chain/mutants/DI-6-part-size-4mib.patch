@@ -1,0 +1,13 @@
+diff --git a/services/storage-users/pkg/config/defaults/defaultconfig.go b/services/storage-users/pkg/config/defaults/defaultconfig.go
+index 504798445f..fd81459b43 100644
+--- a/services/storage-users/pkg/config/defaults/defaultconfig.go
++++ b/services/storage-users/pkg/config/defaults/defaultconfig.go
+@@ -123,7 +123,7 @@ func DefaultConfig() *config.Config {
+ 				MaxConcurrency:             5,
+ 				LockCycleDurationFactor:    30,
+ 				DisableMultipart:           false,
+-				PartSize:                   0,
++				PartSize:                   4 * 1024 * 1024,
+ 				AsyncUploads:               true,
+ 			},
+ 			Decomposed: config.DecomposedDriver{

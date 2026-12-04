@@ -1,0 +1,69 @@
+{
+  "consumer": "storage-users (decomposeds3)",
+  "provider": "MinIO (API S3)",
+  "notes": "Contrato provider-driven de K-SuM. Lado consumidor (IT-GSuM-03): el stub WireMock se programa con las interacciones marcadas 'consumer'. Lado proveedor (IT-GSuM-14): cada interacción marcada 'provider' se reproduce contra MinIO real. Marcadores: {bucket}, {accessKey}, {key} (clave nueva que cumple rules.path), {missingKey} (clave que no existe), {blob} (1 KiB aleatorio), {md5(blob)}, {md5(other)} (MD5 de otro contenido), {len(blob)}.",
+  "rules": {
+    "ETag": "^\"[0-9a-f]{32}(-[0-9]+)?\"$",
+    "path": "^/[^/]+/[^/]+/[0-9a-f]{2}(/[0-9a-f]{2}){3}/.+$"
+  },
+  "interactions": [
+    {
+      "id": "S3-PUT",
+      "description": "subida simple de un blob",
+      "sides": ["consumer", "provider"],
+      "request": {
+        "method": "PUT",
+        "path": "/{bucket}/{key}",
+        "body": "{blob}",
+        "headers": {
+          "Content-Type": { "equals": "application/octet-stream" },
+          "Content-MD5": { "matches": "^[A-Za-z0-9+/]{22}==$", "value": "{md5(blob)}" },
+          "Authorization": { "matches": "^AWS4-HMAC-SHA256 Credential={accessKey}/" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "ETag": { "rule": "ETag", "example": "\"9e107d9d372bb6826bd81d3542a419d6\"" } }
+      }
+    },
+    {
+      "id": "S3-PUT-BADMD5",
+      "description": "subida con un Content-MD5 que no corresponde al cuerpo",
+      "sides": ["provider"],
+      "request": {
+        "method": "PUT",
+        "path": "/{bucket}/{key}",
+        "body": "{blob}",
+        "headers": {
+          "Content-Type": { "equals": "application/octet-stream" },
+          "Content-MD5": { "value": "{md5(other)}" }
+        }
+      },
+      "response": { "status": 400, "body": { "Code": "BadDigest" } }
+    },
+    {
+      "id": "S3-GET",
+      "description": "descarga del blob subido",
+      "sides": ["provider"],
+      "request": { "method": "GET", "path": "/{bucket}/{key}" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Length": { "equals": "{len(blob)}" } }
+      }
+    },
+    {
+      "id": "S3-GET-404",
+      "description": "descarga de una clave que no existe",
+      "sides": ["consumer", "provider"],
+      "request": { "method": "GET", "path": "/{bucket}/{missingKey}" },
+      "response": { "status": 404, "body": { "Code": "NoSuchKey" } }
+    },
+    {
+      "id": "S3-DELETE",
+      "description": "borrado de un blob (también si no existe)",
+      "sides": ["consumer", "provider"],
+      "request": { "method": "DELETE", "path": "/{bucket}/{key}" },
+      "response": { "status": 204 }
+    }
+  ]
+}
