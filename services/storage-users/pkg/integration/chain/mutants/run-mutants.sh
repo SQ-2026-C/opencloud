@@ -47,11 +47,14 @@ failing() {
   failing_from_log "$log"
 }
 
+# Compared at the level of the innermost failing (sub)case: IT-GSuM-11/16MiB failing
+# under a defect is a detection even if IT-GSuM-11/0B already fails without defects.
 failing_from_log() {
   local log="$1" n
   {
-    grep -E '^\s*--- FAIL: TestPaso[12]/IT-GSuM-[0-9]+ ' "$log" \
-      | sed -E 's/^.*(IT-GSuM-[0-9]+).*/\1/'
+    grep -E '^\s*--- FAIL: TestPaso[12]/IT-GSuM-[0-9]+' "$log" \
+      | sed -E 's/^\s*--- FAIL: TestPaso[12]\/(IT-GSuM-[^ ]+) .*/\1/' | sort -u \
+      | awk 'NR > 1 && index($0, prev "/") != 1 { print prev } { prev = $0 } END { if (NR) print prev }'
     if grep -qE '^--- FAIL: TestPaso1 ' "$log" && ! grep -qE -- '--- (PASS|FAIL): TestPaso1/' "$log"; then
       for n in $(seq 1 6); do printf 'IT-GSuM-%02d\n' "$n"; done
     fi

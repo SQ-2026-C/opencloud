@@ -95,6 +95,15 @@ func (c *client) createPersonalSpace() (*provider.CreateStorageSpaceResponse, er
 }
 
 // mustSpace creates the personal space or fails the test.
+// on returns the same client bound to t, so that its must* helpers fail the
+// subtest that calls them. Failing the parent from a subtest stops the
+// remaining subtests (that hid IT-GSuM-11/16MiB+1 when DI-6 was injected).
+func (c *client) on(t testing.TB) *client {
+	cc := *c
+	cc.t = t
+	return &cc
+}
+
 func (c *client) mustSpace() *provider.StorageSpace {
 	c.t.Helper()
 	res, err := c.createPersonalSpace()

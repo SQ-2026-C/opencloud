@@ -192,6 +192,7 @@ func TestPaso2(t *testing.T) {
 			{"16MiB+1", 16*mib + 1, true},
 		} {
 			t.Run(tc.name, func(t *testing.T) {
+				cl := cl.on(t)
 				before := keySet(or.objects(t, cl.spaceID()))
 				data := randomBytes(tc.size)
 				file := "limite-" + tc.name + ".bin"
