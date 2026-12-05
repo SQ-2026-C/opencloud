@@ -83,13 +83,8 @@ func (s *defaultLanguageDecorator) withDefaultLanguageSetting(accountUUID string
 				Type: settingsmsg.Resource_TYPE_USER,
 			},
 			Value: &settingsmsg.Value_ListValue{
-				ListValue: &settingsmsg.ListValue{Values: []*settingsmsg.ListOptionValue{
-					{
-						Option: &settingsmsg.ListOptionValue_StringValue{
-							StringValue: s.defaultLanguage,
-						},
-					},
-				}},
+				ListValue: &settingsmsg.ListValue{},
+				
 			},
 		},
 	}
