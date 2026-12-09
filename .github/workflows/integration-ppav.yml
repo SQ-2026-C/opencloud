@@ -1,0 +1,65 @@
+# Integration tests of the sub-structure postprocessing <-> NATS <-> antivirus <-> ClamAV.
+#
+# Sandwich integration, one job per step:
+#   top     postprocessing + NATS (events, KV)       driver: BytesReceived   stub: antivirus
+#   bottom  antivirus + NATS + ClamAV                 driver: StartPostprocessingStep, stub: storage
+#   full    postprocessing + NATS + antivirus + ClamAV (both halves meet)   stub: storage
+#
+# Every job is an ephemeral environment: a fresh container, a fresh ClamAV service container
+# and a fresh NATS started by run-suite.sh on a random port. Addresses reach the tests only
+# through PPAV_* environment variables.
+#
+# Run locally with nektos/act (one command per suite):
+#   act workflow_dispatch -W .github/workflows/integration-ppav.yml -j top
+#   act workflow_dispatch -W .github/workflows/integration-ppav.yml -j bottom
+#   act workflow_dispatch -W .github/workflows/integration-ppav.yml -j full
+name: integration-ppav
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - services/postprocessing/**
+      - services/antivirus/**
+      - tests/integration/ppav/**
+      - .github/workflows/integration-ppav.yml
+
+jobs:
+  top:
+    name: "sandwich 1/3 top: postprocessing + NATS"
+    runs-on: ubuntu-latest
+    container: golang:1.26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run suite Top
+        run: bash tests/integration/ppav/run-suite.sh Top
+
+  bottom:
+    name: "sandwich 2/3 bottom: antivirus + NATS + ClamAV"
+    runs-on: ubuntu-latest
+    container: golang:1.26
+    services:
+      clamav:
+        image: clamav/clamav:stable
+    env:
+      PPAV_CLAMAV_ADDR: clamav:3310
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run suite Bottom
+        run: bash tests/integration/ppav/run-suite.sh Bottom
+
+  full:
+    name: "sandwich 3/3 full: postprocessing + NATS + antivirus + ClamAV"
+    # no "needs: [top, bottom]": the sandwich order is followed when running the suites, but a
+    # known defect found by top (IT-PNA-03) must not keep the flows from running.
+    runs-on: ubuntu-latest
+    container: golang:1.26
+    services:
+      clamav:
+        image: clamav/clamav:stable
+    env:
+      PPAV_CLAMAV_ADDR: clamav:3310
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run suite Full
+        run: bash tests/integration/ppav/run-suite.sh Full

@@ -1,0 +1,19 @@
+{
+  "UploadID": "{{UPLOAD_ID}}",
+  "ExecutingUser": {
+    "id": { "idp": "https://idp.example", "opaque_id": "user-contract" },
+    "username": "contract"
+  },
+  "Filename": "contract.txt",
+  "ResourceID": { "storage_id": "storage", "space_id": "space", "opaque_id": "resource" },
+  "FinishedStep": "virusscan",
+  "Result": {
+    "Infected": false,
+    "Description": "",
+    "Scandate": "2026-12-02T10:00:00Z",
+    "ResourceID": { "storage_id": "storage", "space_id": "space", "opaque_id": "resource" },
+    "ErrorMsg": ""
+  },
+  "Error": null,
+  "Outcome": "{{OUTCOME}}"
+}
