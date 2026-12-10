@@ -9,6 +9,8 @@
  *  - assumption: true means the requirement was reconstructed from the system's behaviour
  *    (no written specification exists) and must be reported as an assumption.
  */
+import { publicLinkRequirements } from './requirements-public-link'
+
 export interface Requirement {
   id: string
   text: string
@@ -66,3 +68,6 @@ export const requirements: Requirement[] = [
     assumption: true
   }
 ]
+
+// Other functionalities of the suite register their own catalogue here.
+requirements.push(...publicLinkRequirements)

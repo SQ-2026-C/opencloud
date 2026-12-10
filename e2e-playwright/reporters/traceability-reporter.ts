@@ -51,7 +51,7 @@ export default class TraceabilityReporter implements Reporter {
       .allTests()
       .filter((t) => t.tags.some((tag) => tag.startsWith('@FR-')))
       .map((t) => ({
-        id: t.title.match(/^((?:TC|SC)-\d+[a-z]?)/)?.[1] ?? t.title,
+        id: t.title.match(/^((?:TC|SC)-(?:[A-Z]+-)?\d+[a-z]?)/)?.[1] ?? t.title,
         title: t.title,
         tags: t.tags.filter((tag) => tag.startsWith('@FR-')).map((tag) => tag.slice(1)),
         ...this.verdict(t)
@@ -74,7 +74,7 @@ export default class TraceabilityReporter implements Reporter {
 
     const count = (v: Verdict) => rows.filter((r) => r.verdict === v).length
     const md = [
-      `# Traceability matrix — Create folder and rename`,
+      `# Traceability matrix — OpenCloud functional tests`,
       ``,
       `Run: ${new Date().toISOString()}  `,
       `Tests: ${rows.length} — PASS ${count('PASS')}, FAIL ${count('FAIL')}, INCONCLUSIVE ${count('INCONCLUSIVE')}, SKIPPED ${count('SKIPPED')}, NOT RUN ${count('NOT RUN')}`,
@@ -104,7 +104,7 @@ export default class TraceabilityReporter implements Reporter {
     fs.writeFileSync(path.join(dir, 'traceability.json'), JSON.stringify({ tests: rows, requirements: matrix }, null, 2))
 
     console.log(`\nTraceability (${path.join(dir, 'traceability.md')}):`)
-    for (const m of matrix) console.log(`  ${m.id.padEnd(6)} ${m.status.padEnd(34)} ${m.tests.join(' ')}`)
+    for (const m of matrix) console.log(`  ${m.id.padEnd(10)} ${m.status.padEnd(34)} ${m.tests.join(' ')}`)
   }
 
   printsToStdio() {

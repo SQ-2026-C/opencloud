@@ -26,6 +26,8 @@ setup('authenticate and clean test data', async ({ page }) => {
   await login.login(config.user, config.password)
   await new FilesPage(page, config.user).waitLoaded()
 
-  await new WebDav(page).purge()
+  const webdav = new WebDav(page)
+  await webdav.purge()
+  await webdav.purgeTrash() // DELETE moves to the trash bin: purge e2e-* leftovers there too
   await page.context().storageState({ path: config.authFile })
 })
