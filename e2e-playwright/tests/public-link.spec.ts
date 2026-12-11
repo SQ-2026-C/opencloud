@@ -89,6 +89,24 @@ test.describe('Public link: create in the UI (owner)', () => {
   })
 })
 
+test('TC-LNK-06 A banned password is rejected in the UI after confirming (EP, exception course)', { tag: ['@FR-LNK-04'] }, async ({ seedFile, filesPage, sharing, links }) => {
+  const file = await seedFile('banned-ui')
+  await filesPage.open()
+  await sharing.openFor(filesPage, file.name)
+  await sharing.openCreateLinkDialog()
+  await sharing.modal.switchToAdvanced()
+  await sharing.modal.setPassword('OpenCloud-1')
+
+  // The UI does not know the banned list: every rule is shown as met and "Copy link" is enabled (H-5).
+  await sharing.modal.expectUnmetRules([])
+  await sharing.modal.confirmButton.click()
+
+  // The server rejects it: the dialog stays open with the reason, and no link exists.
+  await expect(sharing.modal.root.getByText(/commonly used/)).toBeVisible()
+  await expect(sharing.modal.root).toBeVisible()
+  expect(await links.list(file.name)).toHaveLength(0)
+})
+
 // ---------------------------------------------------------------- UI: visitor
 
 test('TC-LNK-05 Visitor without / with a wrong password gets no access (exception course)', { tag: ['@FR-LNK-05'] }, async ({ seedFile, links, visitorPage }) => {
