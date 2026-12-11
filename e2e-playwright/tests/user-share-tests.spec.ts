@@ -27,21 +27,21 @@ test.describe('Share folder or file', () => {
         await filesPage.expectResourceVisible(fileName)
     })
 
-    test('SF-01 Share a folder with user', { tag: ['@FR-09'] }, async ({ filesPage }) => {
+    test('SF-01 Share a folder with user', { tag: ['@FR-06'] }, async ({ filesPage }) => {
         await filesPage.openShareDialog(folderName)
         await filesPage.shareDialog.selectRecipient(demoRecipient.email, demoRecipient.displayName)
         await filesPage.shareDialog.submitInvitation()
         await filesPage.shareDialog.expectRecipientVisible(demoRecipient.displayName)
     })
 
-    test('SF-02 Share a file with user', { tag: ['@FR-09'] }, async ({ filesPage }) => {
+    test('SF-02 Share a file with user', { tag: ['@FR-06'] }, async ({ filesPage }) => {
         await filesPage.openShareDialog(fileName)
         await filesPage.shareDialog.selectRecipient(demoRecipient.email, demoRecipient.displayName)
         await filesPage.shareDialog.submitInvitation()
         await filesPage.shareDialog.expectRecipientVisible(demoRecipient.displayName)
     })
 
-    test('SF-03 Share a folder containing a file with user',{ tag: ['@FR-09'] },async ({ filesPage, testData, webdav }) => {
+    test('SF-03 Share a folder containing a file with user',{ tag: ['@FR-06'] },async ({ filesPage, testData, webdav }) => {
         const nestedFileName = testData.name('inside-share-folder.txt')
         const nestedFilePath = testData.track(`${folderName}/${nestedFileName}`)
         await webdav.createFile(nestedFilePath, 'File inside the shared folder')
@@ -56,7 +56,7 @@ test.describe('Share folder or file', () => {
         await filesPage.shareDialog.expectRecipientVisible(demoRecipient.displayName)
     })
 
-    test('SF-04 Recipient sees shared folder in Shared with me',{ tag: ['@FR-09'] },async ({ browser, filesPage }) => {
+    test('SF-04 Recipient sees shared folder in Shared with me',{ tag: ['@FR-06'] },async ({ browser, filesPage }) => {
         await filesPage.openShareDialog(folderName)
         await filesPage.shareDialog.selectRecipient(demoRecipient.email, demoRecipient.displayName)
         await filesPage.shareDialog.submitInvitation()
@@ -85,7 +85,7 @@ test.describe('Share folder or file', () => {
         }
     })
 
-    test('SF-05 Recipient sees shared file in Shared with me',{ tag: ['@FR-09'] },async ({ browser, filesPage }) => {
+    test('SF-05 Recipient sees shared file in Shared with me',{ tag: ['@FR-06'] },async ({ browser, filesPage }) => {
         await filesPage.openShareDialog(fileName)
         await filesPage.shareDialog.selectRecipient(demoRecipient.email, demoRecipient.displayName)
         await filesPage.shareDialog.submitInvitation()
@@ -116,7 +116,7 @@ test.describe('Share folder or file', () => {
 })
 
 test.describe('Files by role', () => {
-    test('SF-06 Read-only recipient can open and download a file but cannot edit, rename, or delete it', { tag: ['@FR-09'] }, async ({ browser, filesPage, testData, webdav }) => {
+    test('SF-06 Read-only recipient can open and download a file but cannot edit, rename, or delete it', { tag: ['@FR-07'] }, async ({ browser, filesPage, testData, webdav }) => {
         const readOnlyFileName = testData.track(testData.name('read-only-share.txt'))
         const fileContent = 'Read-only sharing test content'
 
@@ -174,7 +174,7 @@ test.describe('Files by role', () => {
         }
     })
 
-    test('SF-07 Recipient with edit role can edit, rename, and delete a file in a shared folder', { tag: ['@FR-09'] }, async ({ browser, filesPage, testData, webdav }) => {
+    test('SF-07 Recipient with edit role can edit, rename, and delete a file in a shared folder', { tag: ['@FR-07'] }, async ({ browser, filesPage, testData, webdav }) => {
         const folderName = await testData.seedFolder(testData.name('editable-share-folder'))
         const fileName = testData.name('editable-share.txt')
         const filePath = testData.track(`${folderName}/${fileName}`)
@@ -248,7 +248,7 @@ test.describe('Files by role', () => {
 
 
 test.describe('Stop sharing file', () => {
-    test('SF-08 Recipient no longer sees a file after sharing is stopped', { tag: ['@FR-09'] }, async ({ browser, filesPage, testData, webdav }) => {
+    test('SF-08 Recipient no longer sees a file after sharing is stopped', { tag: ['@FR-08'] }, async ({ browser, filesPage, testData, webdav }) => {
         const fileName = testData.track(testData.name('stop-sharing.txt'))
 
         await webdav.createFile(fileName, 'File to stop sharing')
