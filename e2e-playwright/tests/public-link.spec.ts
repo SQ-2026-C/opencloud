@@ -102,7 +102,7 @@ test('TC-LNK-06 A banned password is rejected in the UI after confirming (EP, ex
   await sharing.modal.confirmButton.click()
 
   // The server rejects it: the dialog stays open with the reason, and no link exists.
-  await expect(sharing.modal.root.getByText(/commonly used/)).toBeVisible()
+  await expect(sharing.modal.passwordError()).toHaveText(/commonly used/)
   await expect(sharing.modal.root).toBeVisible()
   expect(await links.list(file.name)).toHaveLength(0)
 })

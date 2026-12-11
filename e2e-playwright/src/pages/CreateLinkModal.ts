@@ -61,6 +61,11 @@ export class CreateLinkModal {
     await expect(this.passwordInput).toHaveValue(password)
   }
 
+  /** Error message under the password input (e.g. a rejection by the server). */
+  passwordError() {
+    return this.root.locator('.link-modal-password-input [id$="-message"]')
+  }
+
   /** Labels of the rules shown as not met (the label carries the error class). */
   unmetRules() {
     return this.rules.locator('.oc-text-input-danger')
