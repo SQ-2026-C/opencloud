@@ -28,11 +28,13 @@ Outputs in `results/`: `traceability.md` / `.json` (requirement → test cases �
 | `src/pages/LoginPage.ts` | Page Object: sign-in page |
 | `src/pages/FilesPage.ts` | Page Object: Files app (New › Folder, context menu › Rename, assertions) |
 | `src/pages/ResourceNameModal.ts` | Page Object (component): the create/rename dialog |
+| `src/pages/TrashbinPage.ts` | Page Object: trash bin of the Personal space (restore, delete permanently) |
 | `src/fixtures.ts` | Availability check (INCONCLUSIVE), test data (names, seeding, cleanup) |
 | `src/support/webdav.ts` | WebDAV helper used only for test data (seed / delete), never for verdicts |
 | `src/requirements.ts` | Requirement catalogue FR-01…FR-08 |
 | `tests/auth.setup.ts` | Precondition: logs in once via UI, stores the session, purges old test data |
 | `tests/create-rename-folder.spec.ts` | Test cases TC-01…TC-11, scenarios SC-01, SC-02 |
+| `tests/trashbin.spec.ts` | F5 Trash bin: test cases TR-01…TR-05 |
 | `reporters/traceability-reporter.ts` | Builds the traceability matrix from the `@FR-xx` tags |
 
 ## Recorded flow → stable locators
@@ -60,7 +62,7 @@ Waits are on observable conditions only (Playwright auto-waiting + `expect(...).
 - Every resource the suite creates is named `e2e-<runId>-<label>` (`runId` = timestamp of the run), so runs never collide.
 - Each test registers the names it creates; the `testData` fixture deletes them (WebDAV `DELETE`) after the test, pass or fail.
 - Rename tests get their starting folder from WebDAV `MKCOL` (precondition independent of the create UI).
-- The setup project removes leftovers `e2e-*` from earlier interrupted runs.
+- The setup project removes leftovers `e2e-*` from earlier interrupted runs, also from the trash bin (WebDAV `trash-bin` endpoint).
 - Tests run serially (1 worker) on one account, so the state of the Personal space is deterministic.
 
 ## Inconclusive verdict
@@ -110,3 +112,26 @@ All are reconstructed from the system's behaviour / its source code (no written 
 State model of the dialog used by TC-05/06/11: `Closed → Open(valid) ⇄ Open(invalid)`;
 `Open(valid) --confirm--> Closed + resource created/renamed`; `Open(*) --cancel--> Closed, list unchanged`;
 `Open(invalid) --confirm-->` not possible (button disabled).
+
+## F5 — Trash bin (delete, restore, delete permanently)
+
+Run only this functionality: `npx playwright test tests/trashbin.spec.ts` (or `--grep "@FR-1[456]"`).
+
+| ID | Requirement | Source |
+|---|---|---|
+| FR-14 | When a resource is deleted, it disappears from its folder and appears in the trash bin. | [ACC] `coreApiTrashbin/trashbinFilesFolders.feature`, [E2E] `smoke/trashbinDelete.feature` |
+| FR-15 | Restoring a resource returns it to its original location with the same content (a folder, with all its content). | [ACC] `coreApiTrashbinRestore/trashbinRestore.feature` |
+| FR-16 | Deleting a resource permanently removes it from the trash bin, and it can no longer be restored. | [ACC] `coreApiTrashbin/trashbinDelete.feature` |
+
+State model: `Active --delete--> InTrash --restore--> Active`; `InTrash --delete permanently--> Purged` (final).
+
+| ID | Requirements | Technique | Input | Expected result |
+|---|---|---|---|---|
+| TR-01 | FR-14 | State transition Active → InTrash | Delete a file (context menu) | `"x" was moved to trash bin`; absent from the list (also after reload); shown in the trash bin |
+| TR-02 | FR-15 | State transition InTrash → Active | Restore a file deleted from a subfolder | `x was restored successfully`; absent from the trash bin; back in its original folder; downloaded content identical |
+| TR-03 | FR-14, FR-15 | EP (folder with content) | Delete a folder with 1 subfolder and 1 file, then restore it | One trash entry (children not listed); restored with its subfolder and file |
+| TR-04 | FR-16 | State transition InTrash → Purged | Delete permanently, confirm | Dialog `Permanently delete file »x«`; absent from the trash bin (also after reload) and from Files |
+| TR-05 | FR-16 | Invalid transition Purged → restore | Look for the purged file | Not offered in the trash bin (no item, no context menu) and not back in Files |
+
+Preconditions (the resources to delete) are seeded with WebDAV; deleting, restoring, deleting permanently and all verdicts go through the UI.
+

@@ -70,6 +70,36 @@ export class WebDav {
     expect([204, 404], `DELETE ${name}`).toContain(res.status())
   }
 
+  /** Id of the user's Personal space (Graph API), needed by the trash-bin WebDAV endpoint. */
+  private async personalSpaceId(): Promise<string> {
+    const res = await this.page.request.get(`${config.baseURL}/graph/v1.0/me/drive`, { headers: await this.headers() })
+    expect(res.status(), 'GET /me/drive status').toBe(200)
+    return (await res.json()).id as string
+  }
+
+  /**
+   * Permanently delete the trash-bin items of the Personal space whose original name starts with `prefix`.
+   * Used only to control test data (resources the suite moved to the trash bin), never for verdicts.
+   */
+  async purgeTrash(prefix = config.dataPrefix) {
+    const base = `${config.baseURL}/remote.php/dav/spaces/trash-bin/${encodeURIComponent(await this.personalSpaceId())}`
+    const res = await this.page.request.fetch(base, {
+      method: 'PROPFIND',
+      headers: { ...(await this.headers()), Depth: '1', 'Content-Type': 'application/xml' },
+      data:
+        '<?xml version="1.0"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">' +
+        '<d:prop><oc:trashbin-original-filename/></d:prop></d:propfind>'
+    })
+    expect(res.status(), 'PROPFIND trash-bin status').toBe(207)
+    for (const response of (await res.text()).split(/<d:response>/).slice(1)) {
+      const href = response.match(/<d:href>([^<]*)<\/d:href>/)?.[1]
+      const name = response.match(/trashbin-original-filename>([^<]*)</)?.[1]
+      if (!href || !name || !name.startsWith(prefix)) continue
+      const del = await this.page.request.fetch(`${config.baseURL}${href}`, { method: 'DELETE', headers: await this.headers() })
+      expect([204, 404], `DELETE trash item ${name}`).toContain(del.status())
+    }
+  }
+
   /** Delete leftovers of earlier runs (everything whose name starts with the data prefix). */
   async purge(prefix = config.dataPrefix) {
     for (const name of await this.list()) {
