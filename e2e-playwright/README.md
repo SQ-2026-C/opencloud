@@ -36,6 +36,7 @@ Outputs in `results/`: `traceability.md` / `.json` (requirement → test cases �
 | `tests/create-rename-folder.spec.ts` | Test cases CR-01…CR-05 (as in the delivery document), TC-07…TC-10, scenarios SC-01, SC-02 |
 | `tests/user-share-tests.spec.ts` | F3 Share with users: test cases SF-01…SF-08 |
 | `tests/trashbin.spec.ts` | F5 Trash bin: test cases TR-01…TR-05 |
+| `tests/chained-scenarios.spec.ts` | Scenarios that chain functionalities: SC-03 (F2 → F5), SC-04 (F3 → F5) |
 | `reporters/traceability-reporter.ts` | Builds the traceability matrix from the `@FR-xx` tags |
 
 ## Recorded flow → stable locators
@@ -131,4 +132,17 @@ State model: `Active --delete--> InTrash --restore--> Active`; `InTrash --delete
 | TR-05 | FR-16 | Invalid transition Purged → restore | Look for the purged file | Not offered in the trash bin (no item, no context menu) and not back in Files |
 
 Preconditions (the resources to delete) are seeded with WebDAV; deleting, restoring, deleting permanently and all verdicts go through the UI.
+
+## Chained scenarios
+
+Run only these: `npx playwright test tests/chained-scenarios.spec.ts`.
+
+| ID | Functionalities | Requirements | Steps | Expected result |
+|---|---|---|---|---|
+| SC-03 | F2 → F5 | FR-04, FR-14, FR-15 | Create a folder (UI) with a file inside → rename it → open it → delete it → restore it → reload | The renamed folder keeps its file after renaming; one trash entry; restored with its last name and its file (downloaded content identical) |
+| SC-04 | F3 → F5 (owner, recipient) | FR-06, FR-07, FR-14, FR-15 | Owner shares a folder with a file, role *Can edit* → recipient sees it in *Shared with me* and deletes the file → owner restores it from the trash bin | The file is not in the recipient's trash bin but in the owner's (as `folder/file`); after the restore the recipient sees it again |
+
+SC-04 uses the demo user `alan` (`DEMO_USERS=true` in `opencloud-compose/.env`). Where the deleted file of a shared
+folder goes is not stated by FR-14; the oracle is the project's scenario "delete and restore a file inside a received
+shared folder" ([E2E] `smoke/trashbinDelete.feature`).
 
