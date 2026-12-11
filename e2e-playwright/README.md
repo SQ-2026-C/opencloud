@@ -11,7 +11,7 @@ Prerequisites: the system deployed (`cd ../opencloud-compose && docker compose u
 npm install
 npm test                         # whole suite (headless)
 npm run test:headed              # watch it in the browser
-npx playwright test --grep @FR-02   # only tests that verify FR-02
+npx playwright test --grep @FR-05   # only tests that verify FR-05
 npm run report                   # HTML report with traces/screenshots of failures
 ```
 
@@ -31,9 +31,10 @@ Outputs in `results/`: `traceability.md` / `.json` (requirement → test cases �
 | `src/pages/TrashbinPage.ts` | Page Object: trash bin of the Personal space (restore, delete permanently) |
 | `src/fixtures.ts` | Availability check (INCONCLUSIVE), test data (names, seeding, cleanup) |
 | `src/support/webdav.ts` | WebDAV helper used only for test data (seed / delete), never for verdicts |
-| `src/requirements.ts` | Requirement catalogue FR-01…FR-08 |
+| `src/requirements.ts` | Requirement catalogue FR-01…FR-16, numbered and worded as in the delivery document (team-C-p3, section 3.2) |
 | `tests/auth.setup.ts` | Precondition: logs in once via UI, stores the session, purges old test data |
-| `tests/create-rename-folder.spec.ts` | Test cases TC-01…TC-11, scenarios SC-01, SC-02 |
+| `tests/create-rename-folder.spec.ts` | Test cases CR-01…CR-05 (as in the delivery document), TC-07…TC-10, scenarios SC-01, SC-02 |
+| `tests/user-share-tests.spec.ts` | F3 Share with users: test cases SF-01…SF-08 |
 | `tests/trashbin.spec.ts` | F5 Trash bin: test cases TR-01…TR-05 |
 | `reporters/traceability-reporter.ts` | Builds the traceability matrix from the `@FR-xx` tags |
 
@@ -74,43 +75,39 @@ Check: `OC_BASE_URL=https://localhost:65000 npm test`.
 
 ## Requirements
 
-All are reconstructed from the system's behaviour / its source code (no written specification): **assumptions**.
+The catalogue (`src/requirements.ts`) has all the requirements of the delivery document, FR-01…FR-16, with the same
+numbering, wording and source. Requirements without tests (F1 FR-01…FR-03, F4 FR-09…FR-13) are reported as
+UNVERIFIED in the traceability matrix. Create folder and rename verifies:
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-01 | An authenticated user can create a folder in the current folder of their Personal space by entering a valid name; it is shown in the list. | UI |
-| FR-02 | An invalid name is rejected with its message and the confirm button stays disabled: empty; contains `/` or `\`; equals `.` or `..`; leading/trailing whitespace; > 255 bytes (UTF-8). | `web-pkg/.../useIsResourceNameValid.ts`, `RESOURCE_NAME_MAX_BYTES = 255` |
-| FR-03 | A name already used by another resource in the same folder is rejected: "The name »x« is already taken". | same |
-| FR-04 | A folder can be renamed from its context menu; it is shown with the new name, not the old one. | UI |
-| FR-05 | Rename applies the same name rules (FR-02, FR-03). | `useFileActionsRename.ts` |
-| FR-06 | Created/renamed folders persist after reloading the page. | UI |
-| FR-07 | Cancelling the create or rename dialog leaves the list unchanged. | UI |
-| FR-08 | A user with read-only access cannot create or rename folders there. | UI (share roles) — **not automated** |
+| FR-04 | The user can create a folder or rename a resource with a valid name; the resource is shown with that name and keeps its content. | [E2E] `file-action/rename.feature` |
+| FR-05 | The system rejects, with a message and without creating or renaming anything, a name that is empty; contains `/` or `\`; is `.` or `..`; starts or ends with whitespace; exceeds 255 bytes; or already exists in the folder. | [SUP] `useIsResourceNameValid.ts` |
+
+Persistence after reloading the page is checked as part of FR-04 ("the resource is shown").
 
 ## Test cases
 
 | ID | Requirements | Technique | Input | Expected result |
 |---|---|---|---|---|
-| TC-01 | FR-01, FR-06 | EP (valid class), main course | `e2e-<run>-Informe final 2026` | Dialog closes, folder in list, still there after reload |
-| TC-02a–g | FR-02 | EP (one test per invalid class) | `""`, `a/b`, `a\b`, `.`, `..`, ` x`, `x ` | Matching message, Create disabled, `aria-invalid=true` |
-| TC-03a | FR-01, FR-02 | BVA max | 255 bytes ASCII | Folder created |
-| TC-03b | FR-02 | BVA max+1 | 256 bytes ASCII | "The name is too long", Create disabled |
-| TC-03c | FR-02 | BVA (bytes ≠ chars) | `ñ` × 128 = 256 bytes / 128 chars | "The name is too long" |
-| TC-03d | FR-01, FR-02 | BVA min | 1 character | Folder created |
-| TC-04 | FR-03 | EP (duplicate) | name of an existing folder | "The name »x« is already taken", Create disabled |
-| TC-05 | FR-02, FR-01 | State transition: invalid → valid → created | `x ` then `x` | Error, then no error + Create enabled, then folder created |
-| TC-06 | FR-07 | State transition: open → cancelled | valid name, Cancel | No folder (also after reload) |
-| TC-07 | FR-04, FR-06 | EP (valid), main course | `e2e-<run>-renamed ñandú` | New name shown, old absent, also after reload |
-| TC-08a,b,e,g | FR-05, FR-02 | EP (invalid classes, rename) | `""`, `a/b`, `..`, `x ` | Matching message, confirm disabled |
-| TC-08h | FR-05, FR-02 | BVA max+1 (rename) | 256 bytes | "The name is too long" |
-| TC-09 | FR-05, FR-03 | EP (duplicate, rename) | name of a sibling folder | "already taken", confirm disabled |
-| TC-10 | FR-05, FR-03 | Exception course | re-enter the current name | Not reported as "already taken" |
-| TC-11 | FR-07 | State transition: open → cancelled (rename) | new name, Cancel | Original name kept |
-| SC-01 | FR-01, FR-04, FR-06 | Scenario | login → create → rename → reload | Renamed folder persists; original absent |
-| SC-02 | FR-01, FR-03, FR-04, FR-05, FR-06 | Scenario | create A, B → rename B→A (rejected) → rename B→C → reload | A and C exist, B absent |
+| CR-01 | FR-04 | EP (valid class), main course | `e2e-<run>-Informe final 2026` | Dialog closes, folder in list, still there after reload |
+| CR-02a–g | FR-05 | EP (one test per invalid class) | `""`, `a/b`, `a\b`, `.`, `..`, ` x`, `x ` | Matching message, Create disabled, `aria-invalid=true` |
+| CR-03a | FR-04, FR-05 | BVA max | 255 bytes ASCII | Folder created |
+| CR-03b | FR-05 | BVA max+1 | 256 bytes ASCII | "The name is too long", Create disabled |
+| CR-03c | FR-05 | BVA (bytes ≠ chars) | `ñ` × 128 = 256 bytes / 128 chars | "The name is too long" |
+| CR-03d | FR-04, FR-05 | BVA min | 1 character | Folder created |
+| CR-04 | FR-05 | EP (duplicate) | name of an existing folder | "The name »x« is already taken", Create disabled |
+| CR-05 | FR-04, FR-05 | State transition: invalid → valid → created | `x ` then `x` | Error, then no error + Create enabled, then folder created |
+| TC-07 | FR-04 | EP (valid), main course | `e2e-<run>-renamed ñandú` | New name shown, old absent, also after reload |
+| TC-08a,b,e,g | FR-05 | EP (invalid classes, rename) | `""`, `a/b`, `..`, `x ` | Matching message, confirm disabled |
+| TC-08h | FR-05 | BVA max+1 (rename) | 256 bytes | "The name is too long" |
+| TC-09 | FR-05 | EP (duplicate, rename) | name of a sibling folder | "already taken", confirm disabled |
+| TC-10 | FR-05 | Exception course | re-enter the current name | Not reported as "already taken" |
+| SC-01 | FR-04 | Scenario | login → create → rename → reload | Renamed folder persists; original absent |
+| SC-02 | FR-04, FR-05 | Scenario | create A, B → rename B→A (rejected) → rename B→C → reload | A and C exist, B absent |
 
-State model of the dialog used by TC-05/06/11: `Closed → Open(valid) ⇄ Open(invalid)`;
-`Open(valid) --confirm--> Closed + resource created/renamed`; `Open(*) --cancel--> Closed, list unchanged`;
+State model of the dialog used by CR-05: `Closed → Open(valid) ⇄ Open(invalid)`;
+`Open(valid) --confirm--> Closed + resource created/renamed`;
 `Open(invalid) --confirm-->` not possible (button disabled).
 
 ## F5 — Trash bin (delete, restore, delete permanently)
