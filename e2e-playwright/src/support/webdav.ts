@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test'
 import { config } from '../config'
 
 /**
- * Test-data helper. Seeds and removes folders through OpenCloud's WebDAV API
+ * Test-data helper. Seeds and removes resources through OpenCloud's WebDAV API
  * (another point of entry of the system), so that:
  *  - rename tests start from a known folder without depending on the "create" UI,
  *  - every resource the suite creates is deleted afterwards.
@@ -15,7 +15,8 @@ export class WebDav {
   constructor(private readonly page: Page) {}
 
   private url(name = '') {
-    return `${config.baseURL}/remote.php/dav/files/${encodeURIComponent(config.user)}/${encodeURIComponent(name)}`
+    const resourcePath = name.split('/').map(encodeURIComponent).join('/')
+    return `${config.baseURL}/remote.php/dav/files/${encodeURIComponent(config.user)}/${resourcePath}`
   }
 
   private async headers() {
@@ -52,6 +53,15 @@ export class WebDav {
   async createFolder(name: string) {
     const res = await this.page.request.fetch(this.url(name), { method: 'MKCOL', headers: await this.headers() })
     expect(res.status(), `MKCOL ${name}`).toBe(201)
+  }
+
+  async createFile(name: string, content: string) {
+    const res = await this.page.request.fetch(this.url(name), {
+      method: 'PUT',
+      headers: { ...(await this.headers()), 'Content-Type': 'text/plain; charset=utf-8' },
+      data: content
+    })
+    expect(res.status(), `PUT ${name}`).toBe(201)
   }
 
   /** Best effort: a resource that does not exist (404) is fine. */

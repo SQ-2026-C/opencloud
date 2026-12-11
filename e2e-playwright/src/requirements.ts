@@ -64,5 +64,11 @@ export const requirements: Requirement[] = [
     text: 'A user with read-only access to a folder (e.g. a "Can view" share) cannot create or rename folders in it.',
     source: '[UI] Share roles',
     assumption: true
+  },
+  {
+    id: 'FR-09',
+    text: 'An authenticated user can share a folder in their Personal space with another existing user; the recipient appears in the shared-with list.',
+    source: '[UI] Sharing sidebar',
+    assumption: true
   }
 ]

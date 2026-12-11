@@ -58,7 +58,7 @@ export const test = base.extend<Fixtures, { systemCheck: { available: boolean; r
       }
     }
     await use(data)
-    for (const name of created) await webdav.remove(name).catch(() => {})
+    for (const name of [...created].reverse()) await webdav.remove(name).catch(() => {})
   },
 
   filesPage: async ({ page }, use) => use(new FilesPage(page, config.user))
