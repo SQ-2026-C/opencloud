@@ -14,6 +14,7 @@ export class FilesPage {
   readonly createFolderInput: Locator
   readonly listFooter: Locator
   readonly contextMenu: Locator
+  readonly notification: Locator
   readonly modal: ResourceNameModal
   readonly shareDialog: ShareDialog
 
@@ -29,6 +30,7 @@ export class FilesPage {
     this.createFolderInput = page.locator('#create-folder-input')
     this.listFooter = page.getByTestId('files-list-footer-info')
     this.contextMenu = page.locator('div[id^="context-menu-drop"]')
+    this.notification = page.locator('.oc-notification-message-title')
     this.modal = new ResourceNameModal(page)
     this.shareDialog = new ShareDialog(page)
   }
@@ -115,6 +117,12 @@ export class FilesPage {
       this.contextMenuAction('download-file').click()
     ])
     return download
+  }
+
+  /** Context menu › Delete: moves the resource to the trash bin (no confirmation dialog). */
+  async deleteResource(name: string) {
+    await this.openContextMenu(name)
+    await this.contextMenuAction('delete').click()
   }
 
   // ---------- Share ----------
