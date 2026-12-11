@@ -26,7 +26,7 @@ test.describe('Create folder', () => {
     await filesPage.open()
   })
 
-  test('TC-01 Create a folder with a valid name (main course)', { tag: ['@FR-04'] }, async ({ filesPage, testData }) => {
+  test('CR-01 Create a folder with a valid name (main course)', { tag: ['@FR-04'] }, async ({ filesPage, testData }) => {
     const name = testData.track(testData.name('Informe final 2026'))
 
     await filesPage.createFolder(name)
@@ -36,21 +36,21 @@ test.describe('Create folder', () => {
   })
 
   for (const c of invalidNames) {
-    test(`TC-02${c.id} Reject invalid name: ${c.cls} (EP)`, { tag: ['@FR-05'] }, async ({ filesPage }) => {
+    test(`CR-02${c.id} Reject invalid name: ${c.cls} (EP)`, { tag: ['@FR-05'] }, async ({ filesPage }) => {
       await filesPage.openCreateFolderDialog()
       await filesPage.modal.fillName(c.name)
       await filesPage.modal.expectRejected(c.message)
     })
   }
 
-  test('TC-03a Name of exactly 255 bytes is accepted (BVA: max)', { tag: ['@FR-04', '@FR-05'] }, async ({ filesPage, testData }) => {
+  test('CR-03a Name of exactly 255 bytes is accepted (BVA: max)', { tag: ['@FR-04', '@FR-05'] }, async ({ filesPage, testData }) => {
     const name = testData.track(pad(testData.name('max-'), MAX_BYTES))
     expect(Buffer.byteLength(name)).toBe(255)
 
     await filesPage.createFolder(name)
   })
 
-  test('TC-03b Name of 256 bytes is rejected (BVA: max+1)', { tag: ['@FR-05'] }, async ({ filesPage, testData }) => {
+  test('CR-03b Name of 256 bytes is rejected (BVA: max+1)', { tag: ['@FR-05'] }, async ({ filesPage, testData }) => {
     const name = pad(testData.name('max-'), MAX_BYTES + 1)
 
     await filesPage.openCreateFolderDialog()
@@ -58,7 +58,7 @@ test.describe('Create folder', () => {
     await filesPage.modal.expectRejected('The name is too long')
   })
 
-  test('TC-03c 128 two-byte characters (256 bytes, 128 chars) are rejected (BVA: bytes, not chars)', { tag: ['@FR-05'] }, async ({ filesPage }) => {
+  test('CR-03c 128 two-byte characters (256 bytes, 128 chars) are rejected (BVA: bytes, not chars)', { tag: ['@FR-05'] }, async ({ filesPage }) => {
     const name = 'ñ'.repeat(128)
     expect(Buffer.byteLength(name)).toBe(256)
 
@@ -67,7 +67,7 @@ test.describe('Create folder', () => {
     await filesPage.modal.expectRejected('The name is too long')
   })
 
-  test('TC-03d Name of 1 character is accepted (BVA: min)', { tag: ['@FR-04', '@FR-05'] }, async ({ filesPage, testData, webdav }) => {
+  test('CR-03d Name of 1 character is accepted (BVA: min)', { tag: ['@FR-04', '@FR-05'] }, async ({ filesPage, testData, webdav }) => {
     // Pick a 1-character name that is not in use, so the test does not depend on existing data.
     const existing = await webdav.list()
     const name = testData.track([...'QZXJKWVY'].find((c) => !existing.includes(c))!)
@@ -76,7 +76,7 @@ test.describe('Create folder', () => {
     await filesPage.createFolder(name)
   })
 
-  test('TC-04 Reject a name already used in the same folder', { tag: ['@FR-05'] }, async ({ filesPage, testData }) => {
+  test('CR-04 Reject a name already used in the same folder', { tag: ['@FR-05'] }, async ({ filesPage, testData }) => {
     const name = await testData.seedFolder(testData.name('dup'))
     await filesPage.reload()
 
@@ -85,7 +85,7 @@ test.describe('Create folder', () => {
     await filesPage.modal.expectRejected(`The name »${name}« is already taken`)
   })
 
-  test('TC-05 Fixing an invalid name re-enables Create (state transition invalid → valid)', { tag: ['@FR-04', '@FR-05'] }, async ({ filesPage, testData }) => {
+  test('CR-05 Fixing an invalid name re-enables Create (state transition invalid → valid)', { tag: ['@FR-04', '@FR-05'] }, async ({ filesPage, testData }) => {
     const name = testData.track(testData.name('fixed'))
 
     await filesPage.openCreateFolderDialog()

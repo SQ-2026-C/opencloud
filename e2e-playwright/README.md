@@ -33,7 +33,7 @@ Outputs in `results/`: `traceability.md` / `.json` (requirement → test cases �
 | `src/support/webdav.ts` | WebDAV helper used only for test data (seed / delete), never for verdicts |
 | `src/requirements.ts` | Requirement catalogue FR-01…FR-16, numbered and worded as in the delivery document (team-C-p3, section 3.2) |
 | `tests/auth.setup.ts` | Precondition: logs in once via UI, stores the session, purges old test data |
-| `tests/create-rename-folder.spec.ts` | Test cases TC-01…TC-10, scenarios SC-01, SC-02 |
+| `tests/create-rename-folder.spec.ts` | Test cases CR-01…CR-05 (as in the delivery document), TC-07…TC-10, scenarios SC-01, SC-02 |
 | `tests/user-share-tests.spec.ts` | F3 Share with users: test cases SF-01…SF-08 |
 | `tests/trashbin.spec.ts` | F5 Trash bin: test cases TR-01…TR-05 |
 | `reporters/traceability-reporter.ts` | Builds the traceability matrix from the `@FR-xx` tags |
@@ -90,14 +90,14 @@ Persistence after reloading the page is checked as part of FR-04 ("the resource 
 
 | ID | Requirements | Technique | Input | Expected result |
 |---|---|---|---|---|
-| TC-01 | FR-04 | EP (valid class), main course | `e2e-<run>-Informe final 2026` | Dialog closes, folder in list, still there after reload |
-| TC-02a–g | FR-05 | EP (one test per invalid class) | `""`, `a/b`, `a\b`, `.`, `..`, ` x`, `x ` | Matching message, Create disabled, `aria-invalid=true` |
-| TC-03a | FR-04, FR-05 | BVA max | 255 bytes ASCII | Folder created |
-| TC-03b | FR-05 | BVA max+1 | 256 bytes ASCII | "The name is too long", Create disabled |
-| TC-03c | FR-05 | BVA (bytes ≠ chars) | `ñ` × 128 = 256 bytes / 128 chars | "The name is too long" |
-| TC-03d | FR-04, FR-05 | BVA min | 1 character | Folder created |
-| TC-04 | FR-05 | EP (duplicate) | name of an existing folder | "The name »x« is already taken", Create disabled |
-| TC-05 | FR-04, FR-05 | State transition: invalid → valid → created | `x ` then `x` | Error, then no error + Create enabled, then folder created |
+| CR-01 | FR-04 | EP (valid class), main course | `e2e-<run>-Informe final 2026` | Dialog closes, folder in list, still there after reload |
+| CR-02a–g | FR-05 | EP (one test per invalid class) | `""`, `a/b`, `a\b`, `.`, `..`, ` x`, `x ` | Matching message, Create disabled, `aria-invalid=true` |
+| CR-03a | FR-04, FR-05 | BVA max | 255 bytes ASCII | Folder created |
+| CR-03b | FR-05 | BVA max+1 | 256 bytes ASCII | "The name is too long", Create disabled |
+| CR-03c | FR-05 | BVA (bytes ≠ chars) | `ñ` × 128 = 256 bytes / 128 chars | "The name is too long" |
+| CR-03d | FR-04, FR-05 | BVA min | 1 character | Folder created |
+| CR-04 | FR-05 | EP (duplicate) | name of an existing folder | "The name »x« is already taken", Create disabled |
+| CR-05 | FR-04, FR-05 | State transition: invalid → valid → created | `x ` then `x` | Error, then no error + Create enabled, then folder created |
 | TC-07 | FR-04 | EP (valid), main course | `e2e-<run>-renamed ñandú` | New name shown, old absent, also after reload |
 | TC-08a,b,e,g | FR-05 | EP (invalid classes, rename) | `""`, `a/b`, `..`, `x ` | Matching message, confirm disabled |
 | TC-08h | FR-05 | BVA max+1 (rename) | 256 bytes | "The name is too long" |
@@ -106,7 +106,7 @@ Persistence after reloading the page is checked as part of FR-04 ("the resource 
 | SC-01 | FR-04 | Scenario | login → create → rename → reload | Renamed folder persists; original absent |
 | SC-02 | FR-04, FR-05 | Scenario | create A, B → rename B→A (rejected) → rename B→C → reload | A and C exist, B absent |
 
-State model of the dialog used by TC-05: `Closed → Open(valid) ⇄ Open(invalid)`;
+State model of the dialog used by CR-05: `Closed → Open(valid) ⇄ Open(invalid)`;
 `Open(valid) --confirm--> Closed + resource created/renamed`;
 `Open(invalid) --confirm-->` not possible (button disabled).
 
