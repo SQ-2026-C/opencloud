@@ -10,8 +10,6 @@
  *  - [SUP]  reconstructed from the code or the observed behaviour: an assumption.
  *  - assumption: true when the source includes [SUP].
  */
-import { publicLinkRequirements } from './requirements-public-link'
-
 export interface Requirement {
   id: string
   text: string
@@ -74,54 +72,81 @@ export const requirements: Requirement[] = [
   // ---------- F4: Enlace público ----------
   {
     id: 'FR-09',
-    text: 'El propietario puede crear un enlace público con un rol; quien abre la URL sin cuenta accede al recurso solo con las acciones de ese rol',
+    text: 'El propietario crea un enlace desde Share → Add link y el enlace aparece en Public links con su rol. Para un archivo se ofrecen Can view y Can edit',
     source: '[E2E] shares/link.feature',
     assumption: false
   },
   {
     id: 'FR-10',
-    text: 'Un enlace público exige contraseña (OC_SHARING_PUBLIC_SHARE_MUST_HAVE_PASSWORD=true por defecto)',
-    source: '[CFG]',
+    text: 'Todo enlace exige contraseña. El diálogo propone una generada que cumple la política',
+    source: '[CFG] OC_SHARING_PUBLIC_SHARE_MUST_HAVE_PASSWORD',
     assumption: false
   },
   {
     id: 'FR-11',
-    text: 'La contraseña debe tener ≥ 8 caracteres y al menos 1 minúscula, 1 mayúscula, 1 dígito y 1 carácter especial, y no estar en la lista de contraseñas prohibidas. Si no cumple, el sistema muestra el motivo y no crea el enlace',
-    source: '[CFG] + [E2E] "add banned password for public link"',
-    assumption: false
+    text: 'La contraseña tiene de 8 a 72 caracteres, con al menos 1 mayúscula, 1 minúscula, 1 dígito y 1 carácter especial. La UI marca cada regla y deshabilita Copy link mientras alguna falle',
+    source: '[CFG] OC_PASSWORD_POLICY_*; el tope de 72 es [SUP]',
+    assumption: true
   },
   {
     id: 'FR-12',
-    text: 'Un visitante con contraseña incorrecta no accede al recurso',
+    text: 'Una contraseña de la lista de prohibidas (p. ej. OpenCloud-1) se rechaza aunque cumpla las reglas',
+    source: '[CFG] banned-password-list.txt, [E2E]',
+    assumption: false
+  },
+  {
+    id: 'FR-13',
+    text: 'El visitante accede solo con la contraseña correcta. Sin contraseña no puede continuar; con una incorrecta ve "Incorrect password"',
     source: '[E2E] [SUP]',
     assumption: true
   },
   {
-    id: 'FR-13',
-    text: 'Un enlace vencido deja de dar acceso',
-    source: '[SUP] (confirmar en [ACC])',
+    id: 'FR-14',
+    text: 'Con Can view el visitante lee pero no modifica; con Can edit modifica',
+    source: '[ACC] [SUP]',
+    assumption: true
+  },
+  {
+    id: 'FR-15',
+    text: 'No se acepta un vencimiento pasado. El enlace da acceso hasta que vence y no después, y el sistema informa el vencimiento fijado',
+    source: '[E2E] [SUP]',
+    assumption: true
+  },
+  {
+    id: 'FR-16',
+    text: 'Un enlace eliminado no da acceso',
+    source: '[E2E]',
+    assumption: false
+  },
+  {
+    id: 'FR-17',
+    text: 'Mientras el archivo está en la papelera, su enlace no da acceso',
+    source: '[SUP]',
+    assumption: true
+  },
+  {
+    id: 'FR-18',
+    text: 'Si se rechaza crear un enlace, la respuesta es un 4xx que indica el motivo',
+    source: '[SUP] (así responde la API en los demás rechazos)',
     assumption: true
   },
   // ---------- F5: Papelera ----------
   {
-    id: 'FR-14',
+    id: 'FR-19',
     text: 'Al borrar un recurso, desaparece de su carpeta y aparece en la papelera',
     source: '[ACC] coreApiTrashbin/trashbinFilesFolders.feature, [E2E] smoke/trashbinDelete.feature',
     assumption: false
   },
   {
-    id: 'FR-15',
+    id: 'FR-20',
     text: 'Restaurar un recurso lo devuelve a su ubicación original con el mismo contenido (una carpeta, con todo su contenido)',
     source: '[ACC] coreApiTrashbinRestore/trashbinRestore.feature',
     assumption: false
   },
   {
-    id: 'FR-16',
+    id: 'FR-21',
     text: 'Eliminar definitivamente quita el recurso de la papelera y ya no se puede restaurar',
     source: '[ACC] coreApiTrashbin/trashbinDelete.feature',
     assumption: false
   }
 ]
-
-// Other functionalities of the suite register their own catalogue here.
-requirements.push(...publicLinkRequirements)

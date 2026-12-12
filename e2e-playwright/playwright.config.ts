@@ -18,8 +18,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: config.baseURL,
-    // The locally installed Google Chrome; OC_BROWSER=chromium uses Playwright's bundled Chromium instead.
-    channel: process.env.OC_BROWSER === 'chromium' ? undefined : 'chrome',
+    channel: 'chrome', // the locally installed Google Chrome
     headless: true,
     ignoreHTTPSErrors: true, // local deployment uses a self-signed certificate
     locale: 'en-US', // expected messages are the English ones

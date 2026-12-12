@@ -3,8 +3,8 @@ import type { PolicyRuleName } from '../src/pages/CreateLinkModal'
 
 /**
  * Functionality: Public link (Enlace público): role, password, expiration. OpenCloud Web + public access.
- * Requirements: src/requirements-public-link.ts (FR-LNK-01 … FR-LNK-10). Test design: README, "Public link".
- * Run only these:  npx playwright test public-link   |   one requirement:  npx playwright test --grep @FR-LNK-03
+ * Requirements: src/requirements.ts (FR-09 … FR-18). Test design: README, "Public link".
+ * Run only these:  npx playwright test public-link   |   one requirement:  npx playwright test --grep @FR-11
  *
  * Interfaces: the owner works in the UI (Page Objects) for the main course and a few exception courses;
  * the breadth of the password policy, the decision table and the link lifecycle go through the system's
@@ -13,7 +13,7 @@ import type { PolicyRuleName } from '../src/pages/CreateLinkModal'
 
 const x = (n: number) => 'x'.repeat(n)
 
-// Equivalence classes (P) and boundaries (L) of the link password (FR-LNK-03); rules the UI must show as not met.
+// Equivalence classes (P) and boundaries (L) of the link password (FR-11); rules the UI must show as not met.
 const passwordClasses: { id: string; cls: string; pw: string; unmet: PolicyRuleName[]; api: RegExp | null }[] = [
   { id: 'a', cls: 'P1 typical valid', pw: GOOD_PASSWORD, unmet: [], api: null },
   { id: 'b', cls: 'P2 empty', pw: '', unmet: ['minLength', 'upper', 'lower', 'digit', 'special'], api: /password/i },
@@ -27,7 +27,7 @@ const passwordClasses: { id: string; cls: string; pw: string; unmet: PolicyRuleN
   { id: 'j', cls: 'L4 73 characters (max+1)', pw: 'Aa1!' + x(69), unmet: ['maxLength'], api: /72|characters|long/i }
 ]
 
-/** Independent oracle of the policy (FR-LNK-03), used to judge the password the system generates. */
+/** Independent oracle of the policy (FR-11), used to judge the password the system generates. */
 const satisfiesPolicy = (pw: string) =>
   pw.length >= 8 && pw.length <= 72 && /[A-Z]/.test(pw) && /[a-z]/.test(pw) && /\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)
 
@@ -50,7 +50,7 @@ test.describe('Public link: create in the UI (owner)', () => {
     await sharing.openCreateLinkDialog()
   })
 
-  test('TC-LNK-01 Create a link with the proposed settings (main course)', { tag: ['@FR-LNK-01', '@FR-LNK-02'] }, async ({ sharing }) => {
+  test('TC-LNK-01 Create a link with the proposed settings (main course)', { tag: ['@FR-09', '@FR-10'] }, async ({ sharing }) => {
     await expect(sharing.modal.selectedRoleText()).toHaveText('Can view')
     await expect(sharing.modal.proposedPassword()).toHaveText(/^Password:\s*\S{8,}$/)
 
@@ -61,7 +61,7 @@ test.describe('Public link: create in the UI (owner)', () => {
     await expect(item.hasPassword).toBeVisible()
   })
 
-  test('TC-LNK-02 Roles offered for a file link: Can view, Can edit (EP)', { tag: ['@FR-LNK-01'] }, async ({ sharing }) => {
+  test('TC-LNK-02 Roles offered for a file link: Can view, Can edit (EP)', { tag: ['@FR-09'] }, async ({ sharing }) => {
     await sharing.modal.switchToAdvanced()
     await sharing.modal.openRoleDropdown()
     await expect(sharing.modal.roleOptions).toHaveCount(2)
@@ -70,7 +70,7 @@ test.describe('Public link: create in the UI (owner)', () => {
   })
 
   for (const c of passwordClasses) {
-    test(`TC-LNK-03${c.id} Password policy shown in the UI: ${c.cls} (EP/BVA)`, { tag: ['@FR-LNK-03'] }, async ({ sharing }) => {
+    test(`TC-LNK-03${c.id} Password policy shown in the UI: ${c.cls} (EP/BVA)`, { tag: ['@FR-11'] }, async ({ sharing }) => {
       await sharing.modal.switchToAdvanced()
       await sharing.modal.setPassword(c.pw)
 
@@ -80,7 +80,7 @@ test.describe('Public link: create in the UI (owner)', () => {
     })
   }
 
-  test('TC-LNK-04 The proposed password satisfies the policy (EP)', { tag: ['@FR-LNK-02', '@FR-LNK-03'] }, async ({ sharing }) => {
+  test('TC-LNK-04 The proposed password satisfies the policy (EP)', { tag: ['@FR-10', '@FR-11'] }, async ({ sharing }) => {
     await sharing.modal.switchToAdvanced()
     const generated = await sharing.modal.passwordInput.inputValue()
 
@@ -89,7 +89,7 @@ test.describe('Public link: create in the UI (owner)', () => {
   })
 })
 
-test('TC-LNK-06 A banned password is rejected in the UI after confirming (EP, exception course)', { tag: ['@FR-LNK-04'] }, async ({ seedFile, filesPage, sharing, links }) => {
+test('TC-LNK-06 A banned password is rejected in the UI after confirming (EP, exception course)', { tag: ['@FR-12'] }, async ({ seedFile, filesPage, sharing, links }) => {
   const file = await seedFile('banned-ui')
   await filesPage.open()
   await sharing.openFor(filesPage, file.name)
@@ -109,7 +109,7 @@ test('TC-LNK-06 A banned password is rejected in the UI after confirming (EP, ex
 
 // ---------------------------------------------------------------- UI: visitor
 
-test('TC-LNK-05 Visitor without / with a wrong password gets no access (exception course)', { tag: ['@FR-LNK-05'] }, async ({ seedFile, links, visitorPage }) => {
+test('TC-LNK-05 Visitor without / with a wrong password gets no access (exception course)', { tag: ['@FR-13'] }, async ({ seedFile, links, visitorPage }) => {
   const file = await seedFile('visitor')
   const { link } = await links.create(file.name, { password: GOOD_PASSWORD })
   expect(link, 'precondition: link created').toBeDefined()
@@ -126,14 +126,14 @@ test('TC-LNK-05 Visitor without / with a wrong password gets no access (exceptio
 // ---------------------------------------------------------------- API: password (decision table R1, R2; EP/BVA)
 
 test.describe('Public link: password rules at the API', () => {
-  test('TC-LNK-10 A link without password is rejected (decision table R1)', { tag: ['@FR-LNK-02', '@FR-LNK-10'] }, async ({ seedFile, links }) => {
+  test('TC-LNK-10 A link without password is rejected (decision table R1)', { tag: ['@FR-10', '@FR-18'] }, async ({ seedFile, links }) => {
     const file = await seedFile('nopw')
     expectRejected(await links.create(file.name), /missing required password/i)
     expect(await links.list(file.name)).toHaveLength(0)
   })
 
   for (const c of passwordClasses.filter((c) => c.id !== 'b')) {
-    const tags = c.api ? ['@FR-LNK-03', '@FR-LNK-10'] : ['@FR-LNK-03']
+    const tags = c.api ? ['@FR-11', '@FR-18'] : ['@FR-11']
     test(`TC-LNK-11${c.id} API password policy: ${c.cls} (EP/BVA, decision table R2)`, { tag: tags }, async ({ seedFile, links }) => {
       const file = await seedFile(`pw-${c.id}`)
       const r = await links.create(file.name, { password: c.pw })
@@ -142,7 +142,7 @@ test.describe('Public link: password rules at the API', () => {
     })
   }
 
-  test('TC-LNK-12 A banned password is rejected even if it satisfies the rules (EP)', { tag: ['@FR-LNK-04', '@FR-LNK-10'] }, async ({ seedFile, links }) => {
+  test('TC-LNK-12 A banned password is rejected even if it satisfies the rules (EP)', { tag: ['@FR-12', '@FR-18'] }, async ({ seedFile, links }) => {
     const file = await seedFile('banned')
     expect(satisfiesPolicy('OpenCloud-1'), 'the value satisfies the rules').toBe(true)
     expectRejected(await links.create(file.name, { password: 'OpenCloud-1' }), /commonly used/i)
@@ -152,7 +152,7 @@ test.describe('Public link: password rules at the API', () => {
 // ---------------------------------------------------------------- API: access (decision table R3–R7)
 
 test.describe('Public link: what the visitor can do', () => {
-  test('TC-LNK-13 Access only with the correct password (decision table R3, R4, R5)', { tag: ['@FR-LNK-05'] }, async ({ seedFile, links, visitor }) => {
+  test('TC-LNK-13 Access only with the correct password (decision table R3, R4, R5)', { tag: ['@FR-13'] }, async ({ seedFile, links, visitor }) => {
     const file = await seedFile('access')
     const { link } = await links.create(file.name, { password: GOOD_PASSWORD })
 
@@ -162,7 +162,7 @@ test.describe('Public link: what the visitor can do', () => {
     expect(await visitor.read(link!.token, file.name, GOOD_PASSWORD)).toEqual({ status: 200, body: file.content })
   })
 
-  test('TC-LNK-14 "Can view": the visitor cannot modify the file (decision table R6)', { tag: ['@FR-LNK-06'] }, async ({ seedFile, links, visitor, webdav }) => {
+  test('TC-LNK-14 "Can view": the visitor cannot modify the file (decision table R6)', { tag: ['@FR-14'] }, async ({ seedFile, links, visitor, webdav }) => {
     const file = await seedFile('view')
     const { link } = await links.create(file.name, { password: GOOD_PASSWORD, role: 'canView' })
 
@@ -170,7 +170,7 @@ test.describe('Public link: what the visitor can do', () => {
     expect(await webdav.readFile(file.name)).toBe(file.content)
   })
 
-  test('TC-LNK-15 "Can edit": the visitor can modify the file (decision table R7)', { tag: ['@FR-LNK-06'] }, async ({ seedFile, links, visitor, webdav }) => {
+  test('TC-LNK-15 "Can edit": the visitor can modify the file (decision table R7)', { tag: ['@FR-14'] }, async ({ seedFile, links, visitor, webdav }) => {
     const file = await seedFile('edit')
     const { link } = await links.create(file.name, { password: GOOD_PASSWORD, role: 'canEdit' })
 
@@ -183,12 +183,12 @@ test.describe('Public link: what the visitor can do', () => {
 // ---------------------------------------------------------------- API: lifecycle (state transitions)
 
 test.describe('Public link: lifecycle', () => {
-  test('TC-LNK-16 Expiration yesterday is rejected (BVA: date, past)', { tag: ['@FR-LNK-07', '@FR-LNK-10'] }, async ({ seedFile, links }) => {
+  test('TC-LNK-16 Expiration yesterday is rejected (BVA: date, past)', { tag: ['@FR-15', '@FR-18'] }, async ({ seedFile, links }) => {
     const file = await seedFile('exp-past')
     expectRejected(await links.create(file.name, { password: GOOD_PASSWORD, expireDate: utcDate(-1) }), /expir|date|past/i)
   })
 
-  test('TC-LNK-17 Expiration today is accepted and lasts until the end of the day (BVA: date, today)', { tag: ['@FR-LNK-07'] }, async ({ seedFile, links, visitor }) => {
+  test('TC-LNK-17 Expiration today is accepted and lasts until the end of the day (BVA: date, today)', { tag: ['@FR-15'] }, async ({ seedFile, links, visitor }) => {
     const file = await seedFile('exp-today')
     const today = utcDate(0)
     const r = await links.create(file.name, { password: GOOD_PASSWORD, expireDate: today })
@@ -198,7 +198,7 @@ test.describe('Public link: lifecycle', () => {
     expect(await visitor.open(r.link!.token, GOOD_PASSWORD)).toBe(207)
   })
 
-  test('TC-LNK-18 Active → Expired: access stops when the link expires (state transition)', { tag: ['@FR-LNK-07'] }, async ({ seedFile, links, visitor }) => {
+  test('TC-LNK-18 Active → Expired: access stops when the link expires (state transition)', { tag: ['@FR-15'] }, async ({ seedFile, links, visitor }) => {
     test.setTimeout(120_000)
     const file = await seedFile('exp-soon')
     const expiresAt = new Date(Date.now() + 20_000)
@@ -212,7 +212,7 @@ test.describe('Public link: lifecycle', () => {
     expect(Date.now(), 'access must not stop before the expiration').toBeGreaterThanOrEqual(expiresAt.getTime() - 1_000)
   })
 
-  test('TC-LNK-20 The reported expiration equals the one that was set', { tag: ['@FR-LNK-07'] }, async ({ seedFile, links }) => {
+  test('TC-LNK-20 The reported expiration equals the one that was set', { tag: ['@FR-15'] }, async ({ seedFile, links }) => {
     const file = await seedFile('exp-report')
     // Minutes ≠ seconds on purpose (10:20:30): with 23:59:59 a mix-up of the two fields is invisible.
     const set = `${utcDate(1)}T10:20:30Z`
@@ -222,7 +222,7 @@ test.describe('Public link: lifecycle', () => {
     expect(r.link!.expiration).toBe(`${utcDate(1)} 10:20:30`)
   })
 
-  test('TC-LNK-19 Active → Deleted: a deleted link gives no access (state transition)', { tag: ['@FR-LNK-08'] }, async ({ seedFile, links, visitor }) => {
+  test('TC-LNK-19 Active → Deleted: a deleted link gives no access (state transition)', { tag: ['@FR-16'] }, async ({ seedFile, links, visitor }) => {
     const file = await seedFile('del-link')
     const { link } = await links.create(file.name, { password: GOOD_PASSWORD })
     expect(await visitor.open(link!.token, GOOD_PASSWORD), 'precondition: link works').toBe(207)
@@ -235,7 +235,7 @@ test.describe('Public link: lifecycle', () => {
 // ---------------------------------------------------------------- Scenarios
 
 test.describe('Scenarios (two actors, chained functionalities)', () => {
-  test('SC-LNK-01 Owner creates a link with own password in the UI → visitor: wrong, then correct password → sees the file', { tag: ['@FR-LNK-01', '@FR-LNK-03', '@FR-LNK-05'] }, async ({ seedFile, filesPage, sharing, links, visitorPage }) => {
+  test('SC-LNK-01 Owner creates a link with own password in the UI → visitor: wrong, then correct password → sees the file', { tag: ['@FR-09', '@FR-11', '@FR-13'] }, async ({ seedFile, filesPage, sharing, links, visitorPage }) => {
     const file = await seedFile('sc1', 'informe trimestral: ventas 2026\n')
     const password = 'Informe-2026!'
 
@@ -260,7 +260,7 @@ test.describe('Scenarios (two actors, chained functionalities)', () => {
     await visitorPage.expectContent('informe trimestral: ventas 2026')
   })
 
-  test('SC-LNK-02 Link → owner deletes the file → visitor → owner restores it → visitor (F1 → F3 → F4)', { tag: ['@FR-LNK-05', '@FR-LNK-09'] }, async ({ seedFile, filesPage, deletedFiles, links, visitor, visitorPage, page }) => {
+  test('SC-LNK-02 Link → owner deletes the file → visitor → owner restores it → visitor (F1 → F3 → F4)', { tag: ['@FR-13', '@FR-17'] }, async ({ seedFile, filesPage, deletedFiles, links, visitor, visitorPage, page }) => {
     const file = await seedFile('sc2')
     const { link } = await links.create(file.name, { password: GOOD_PASSWORD })
     expect(await visitor.open(link!.token, GOOD_PASSWORD), 'Active: link works').toBe(207)
@@ -271,7 +271,7 @@ test.describe('Scenarios (two actors, chained functionalities)', () => {
     await page.locator('.oc-files-actions-delete-trigger:visible').first().click()
     await filesPage.expectResourceAbsent(file.name)
 
-    // FR-LNK-09: while the file is in the trash bin the link gives no access.
+    // FR-17: while the file is in the trash bin the link gives no access.
     await visitorPage.open(link!.url)
     await visitorPage.submitPassword(GOOD_PASSWORD)
     await visitorPage.expectNotLocated()

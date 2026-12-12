@@ -104,7 +104,7 @@ export default class TraceabilityReporter implements Reporter {
     fs.writeFileSync(path.join(dir, 'traceability.json'), JSON.stringify({ tests: rows, requirements: matrix }, null, 2))
 
     console.log(`\nTraceability (${path.join(dir, 'traceability.md')}):`)
-    for (const m of matrix) console.log(`  ${m.id.padEnd(10)} ${m.status.padEnd(34)} ${m.tests.join(' ')}`)
+    for (const m of matrix) console.log(`  ${m.id.padEnd(6)} ${m.status.padEnd(34)} ${m.tests.join(' ')}`)
   }
 
   printsToStdio() {

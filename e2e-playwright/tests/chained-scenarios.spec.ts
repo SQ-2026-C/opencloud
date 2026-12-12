@@ -41,7 +41,7 @@ async function recipientSession(browser: Browser) {
 }
 
 test.describe('Chained scenarios', () => {
-  test('SC-03 Create folder → add content → rename → delete → restore: the renamed folder comes back with its content', { tag: ['@FR-04', '@FR-14', '@FR-15'] }, async ({ page, filesPage, testData, webdav }) => {
+  test('SC-03 Create folder → add content → rename → delete → restore: the renamed folder comes back with its content', { tag: ['@FR-04', '@FR-19', '@FR-20'] }, async ({ page, filesPage, testData, webdav }) => {
     const trash = new TrashbinPage(page, config.user)
     const original = testData.track(testData.name('sc03 informe'))
     const renamed = testData.track(testData.name('sc03 informe final'))
@@ -60,7 +60,7 @@ test.describe('Chained scenarios', () => {
     await filesPage.openResource(renamed)
     await filesPage.expectResourceVisible(file)
 
-    // F5: delete it; it is in the trash bin as one entry (FR-14).
+    // F5: delete it; it is in the trash bin as one entry (FR-19).
     await filesPage.open()
     await filesPage.deleteResource(renamed)
     await expect(filesPage.notification.filter({ hasText: `"${renamed}" was moved to trash bin` })).toBeVisible()
@@ -69,7 +69,7 @@ test.describe('Chained scenarios', () => {
     await trash.expectResourceVisible(renamed)
     await trash.expectResourceAbsent(`${renamed}/${file}`)
 
-    // F5: restore it (FR-15).
+    // F5: restore it (FR-20).
     await trash.restore(renamed)
     await expect(trash.notification.filter({ hasText: `${renamed} was restored successfully` })).toBeVisible()
     await trash.expectResourceAbsent(renamed)
@@ -84,7 +84,7 @@ test.describe('Chained scenarios', () => {
     expect(await fs.readFile(await download.path(), 'utf8')).toBe(content)
   })
 
-  test('SC-04 Share with edit role → recipient deletes a file → it is in the owner\'s trash bin → owner restores it → recipient sees it again', { tag: ['@FR-06', '@FR-07', '@FR-14', '@FR-15'] }, async ({ browser, page, filesPage, testData, webdav }) => {
+  test('SC-04 Share with edit role → recipient deletes a file → it is in the owner\'s trash bin → owner restores it → recipient sees it again', { tag: ['@FR-06', '@FR-07', '@FR-19', '@FR-20'] }, async ({ browser, page, filesPage, testData, webdav }) => {
     const ownerTrash = new TrashbinPage(page, config.user)
     const folder = await testData.seedFolder(testData.name('sc04-shared'))
     const file = testData.name('sc04.txt')
@@ -108,7 +108,7 @@ test.describe('Chained scenarios', () => {
       await r.files.deleteResource(file)
       await r.files.expectResourceAbsent(file)
 
-      // F5: the deleted file is not in the recipient's trash bin, but in the owner's (FR-14;
+      // F5: the deleted file is not in the recipient's trash bin, but in the owner's (FR-19;
       // oracle: [E2E] smoke/trashbinDelete.feature, "delete and restore a file inside a received shared folder").
       await r.trash.open()
       await r.trash.expectResourceAbsent(`${folder}/${file}`)
@@ -117,7 +117,7 @@ test.describe('Chained scenarios', () => {
       await ownerTrash.open()
       await ownerTrash.expectResourceVisible(`${folder}/${file}`)
 
-      // F5: the owner restores it (FR-15) and the recipient sees it again in the shared folder.
+      // F5: the owner restores it (FR-20) and the recipient sees it again in the shared folder.
       await ownerTrash.restore(`${folder}/${file}`)
       await expect(ownerTrash.notification.filter({ hasText: `${file} was restored successfully` })).toBeVisible()
       await ownerTrash.expectResourceAbsent(`${folder}/${file}`)

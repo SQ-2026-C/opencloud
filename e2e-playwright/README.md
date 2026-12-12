@@ -31,7 +31,7 @@ Outputs in `results/`: `traceability.md` / `.json` (requirement → test cases �
 | `src/pages/TrashbinPage.ts` | Page Object: trash bin of the Personal space (restore, delete permanently) |
 | `src/fixtures.ts` | Availability check (INCONCLUSIVE), test data (names, seeding, cleanup) |
 | `src/support/webdav.ts` | WebDAV helper used only for test data (seed / delete), never for verdicts |
-| `src/requirements.ts` | Requirement catalogue FR-01…FR-16, numbered and worded as in the delivery document (team-C-p3, section 3.2) |
+| `src/requirements.ts` | Requirement catalogue FR-01…FR-21, numbered and worded as in the delivery document (team-C-p3, section 3.2) |
 | `tests/auth.setup.ts` | Precondition: logs in once via UI, stores the session, purges old test data |
 | `tests/create-rename-folder.spec.ts` | Test cases CR-01…CR-05 (as in the delivery document), TC-07…TC-10, scenarios SC-01, SC-02 |
 | `tests/user-share-tests.spec.ts` | F3 Share with users: test cases SF-01…SF-08 |
@@ -76,9 +76,9 @@ Check: `OC_BASE_URL=https://localhost:65000 npm test`.
 
 ## Requirements
 
-The catalogue (`src/requirements.ts`) has all the requirements of the delivery document, FR-01…FR-16, with the same
-numbering, wording and source. Requirements without tests (F1 FR-01…FR-03, F4 FR-09…FR-13) are reported as
-UNVERIFIED in the traceability matrix. Create folder and rename verifies:
+The catalogue (`src/requirements.ts`) has all the requirements of the delivery document, FR-01…FR-21, with the same
+numbering, wording and source. A requirement without tests is reported as UNVERIFIED in the traceability matrix.
+Create folder and rename verifies:
 
 | ID | Requirement | Source |
 |---|---|---|
@@ -113,23 +113,23 @@ State model of the dialog used by CR-05: `Closed → Open(valid) ⇄ Open(invali
 
 ## F5 — Trash bin (delete, restore, delete permanently)
 
-Run only this functionality: `npx playwright test tests/trashbin.spec.ts` (or `--grep "@FR-1[456]"`).
+Run only this functionality: `npx playwright test tests/trashbin.spec.ts` (or `--grep "@FR-19|@FR-20|@FR-21"`).
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-14 | When a resource is deleted, it disappears from its folder and appears in the trash bin. | [ACC] `coreApiTrashbin/trashbinFilesFolders.feature`, [E2E] `smoke/trashbinDelete.feature` |
-| FR-15 | Restoring a resource returns it to its original location with the same content (a folder, with all its content). | [ACC] `coreApiTrashbinRestore/trashbinRestore.feature` |
-| FR-16 | Deleting a resource permanently removes it from the trash bin, and it can no longer be restored. | [ACC] `coreApiTrashbin/trashbinDelete.feature` |
+| FR-19 | When a resource is deleted, it disappears from its folder and appears in the trash bin. | [ACC] `coreApiTrashbin/trashbinFilesFolders.feature`, [E2E] `smoke/trashbinDelete.feature` |
+| FR-20 | Restoring a resource returns it to its original location with the same content (a folder, with all its content). | [ACC] `coreApiTrashbinRestore/trashbinRestore.feature` |
+| FR-21 | Deleting a resource permanently removes it from the trash bin, and it can no longer be restored. | [ACC] `coreApiTrashbin/trashbinDelete.feature` |
 
 State model: `Active --delete--> InTrash --restore--> Active`; `InTrash --delete permanently--> Purged` (final).
 
 | ID | Requirements | Technique | Input | Expected result |
 |---|---|---|---|---|
-| TR-01 | FR-14 | State transition Active → InTrash | Delete a file (context menu) | `"x" was moved to trash bin`; absent from the list (also after reload); shown in the trash bin |
-| TR-02 | FR-15 | State transition InTrash → Active | Restore a file deleted from a subfolder | `x was restored successfully`; absent from the trash bin; back in its original folder; downloaded content identical |
-| TR-03 | FR-14, FR-15 | EP (folder with content) | Delete a folder with 1 subfolder and 1 file, then restore it | One trash entry (children not listed); restored with its subfolder and file |
-| TR-04 | FR-16 | State transition InTrash → Purged | Delete permanently, confirm | Dialog `Permanently delete file »x«`; absent from the trash bin (also after reload) and from Files |
-| TR-05 | FR-16 | Invalid transition Purged → restore | Look for the purged file | Not offered in the trash bin (no item, no context menu) and not back in Files |
+| TR-01 | FR-19 | State transition Active → InTrash | Delete a file (context menu) | `"x" was moved to trash bin`; absent from the list (also after reload); shown in the trash bin |
+| TR-02 | FR-20 | State transition InTrash → Active | Restore a file deleted from a subfolder | `x was restored successfully`; absent from the trash bin; back in its original folder; downloaded content identical |
+| TR-03 | FR-19, FR-20 | EP (folder with content) | Delete a folder with 1 subfolder and 1 file, then restore it | One trash entry (children not listed); restored with its subfolder and file |
+| TR-04 | FR-21 | State transition InTrash → Purged | Delete permanently, confirm | Dialog `Permanently delete file »x«`; absent from the trash bin (also after reload) and from Files |
+| TR-05 | FR-21 | Invalid transition Purged → restore | Look for the purged file | Not offered in the trash bin (no item, no context menu) and not back in Files |
 
 Preconditions (the resources to delete) are seeded with WebDAV; deleting, restoring, deleting permanently and all verdicts go through the UI.
 
@@ -139,11 +139,11 @@ Run only these: `npx playwright test tests/chained-scenarios.spec.ts`.
 
 | ID | Functionalities | Requirements | Steps | Expected result |
 |---|---|---|---|---|
-| SC-03 | F2 → F5 | FR-04, FR-14, FR-15 | Create a folder (UI) with a file inside → rename it → open it → delete it → restore it → reload | The renamed folder keeps its file after renaming; one trash entry; restored with its last name and its file (downloaded content identical) |
-| SC-04 | F3 → F5 (owner, recipient) | FR-06, FR-07, FR-14, FR-15 | Owner shares a folder with a file, role *Can edit* → recipient sees it in *Shared with me* and deletes the file → owner restores it from the trash bin | The file is not in the recipient's trash bin but in the owner's (as `folder/file`); after the restore the recipient sees it again |
+| SC-03 | F2 → F5 | FR-04, FR-19, FR-20 | Create a folder (UI) with a file inside → rename it → open it → delete it → restore it → reload | The renamed folder keeps its file after renaming; one trash entry; restored with its last name and its file (downloaded content identical) |
+| SC-04 | F3 → F5 (owner, recipient) | FR-06, FR-07, FR-19, FR-20 | Owner shares a folder with a file, role *Can edit* → recipient sees it in *Shared with me* and deletes the file → owner restores it from the trash bin | The file is not in the recipient's trash bin but in the owner's (as `folder/file`); after the restore the recipient sees it again |
 
 SC-04 uses the demo user `alan` (`DEMO_USERS=true` in `opencloud-compose/.env`). Where the deleted file of a shared
-folder goes is not stated by FR-14; the oracle is the project's scenario "delete and restore a file inside a received
+folder goes is not stated by FR-19; the oracle is the project's scenario "delete and restore a file inside a received
 shared folder" ([E2E] `smoke/trashbinDelete.feature`).
 
 ---
@@ -155,9 +155,7 @@ Second functionality of the suite: **public link** of a file (role, password, ex
 
 ```bash
 npx playwright test public-link            # only this functionality
-npx playwright test --grep @FR-LNK-03      # one requirement
-# local container instead of opencloud-compose, with Playwright's bundled Chromium:
-OC_BASE_URL=https://localhost:9200 OC_USER=alan OC_PASSWORD=demo OC_BROWSER=chromium npx playwright test public-link
+npx playwright test --grep @FR-11         # one requirement
 ```
 
 The server must run with the configuration of `opencloud-compose` (password enforced for links, policy 8/1/1/1/1,
@@ -165,7 +163,6 @@ The server must run with the configuration of `opencloud-compose` (password enfo
 
 | Path | Role |
 |---|---|
-| `src/requirements-public-link.ts` | Requirement catalogue FR-LNK-01…FR-LNK-10 (registered in `src/requirements.ts`) |
 | `src/pages/SharingPanel.ts` | Page Object: Share panel (Add link, list of public links) |
 | `src/pages/CreateLinkModal.ts` | Page Object (component): "Copy link for »x«" dialog: role, password + policy rules, confirm |
 | `src/pages/PublicLinkPage.ts` | Page Object: what the visitor sees at `/s/<token>` (password prompt, errors, content) |
@@ -191,5 +188,5 @@ password-at-creation × role × password-at-access × operation (R1–R7); state
 | TC-LNK-20 | Reported expiration has seconds in place of minutes (`10:20:30` → `10:30:30`): `reva/v3/pkg/conversions/main.go:418` formats with `"2006-01-02 15:05:05"` |
 | SC-LNK-02 (annotation) | Requirements gap: after restoring a deleted file, its old link works again with the same password |
 
-Common changes made for this functionality: the reporter accepts prefixed IDs (`TC-LNK-01`);
-`WebDav` gained `uploadFile` and `readFile` (`purgeTrash` is shared with F5); `OC_BROWSER=chromium`.
+Common changes made for this functionality: F4 requirements FR-09…FR-18 in `src/requirements.ts`; the reporter
+accepts prefixed IDs (`TC-LNK-01`); `WebDav` gained `uploadFile` and `readFile` (`purgeTrash` is shared with F5).

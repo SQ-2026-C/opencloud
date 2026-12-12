@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 
-/** Text of each password-policy rule, as the UI shows it (FR-LNK-03). */
+/** Text of each password-policy rule, as the UI shows it (FR-11). */
 export const PolicyRule = {
   minLength: '8+ letters',
   maxLength: 'At most 72 characters',
