@@ -10,7 +10,7 @@ import { checkAvailability, INCONCLUSIVE } from '../src/support/availability'
 /**
  * Precondition shared by all tests: an authenticated session of the test user.
  * Logs in once through the UI and stores the session (cookies + localStorage) for the other tests.
- * Also controls the test data: removes leftovers (e2e-*) of earlier runs.
+ * Also controls the test data: removes leftovers (e2e-*) of earlier runs, also from the trash bin.
  */
 setup('authenticate and clean test data', async ({ page }) => {
   fs.mkdirSync(path.dirname(config.authFile), { recursive: true })
@@ -28,6 +28,6 @@ setup('authenticate and clean test data', async ({ page }) => {
 
   const webdav = new WebDav(page)
   await webdav.purge()
-  await webdav.purgeTrash() // DELETE moves to the trash bin: purge e2e-* leftovers there too
+  await webdav.purgeTrash() // includes what purge() just moved to the trash bin
   await page.context().storageState({ path: config.authFile })
 })

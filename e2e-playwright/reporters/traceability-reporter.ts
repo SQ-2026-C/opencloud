@@ -51,7 +51,7 @@ export default class TraceabilityReporter implements Reporter {
       .allTests()
       .filter((t) => t.tags.some((tag) => tag.startsWith('@FR-')))
       .map((t) => ({
-        id: t.title.match(/^((?:TC|SC)-(?:[A-Z]+-)?\d+[a-z]?)/)?.[1] ?? t.title,
+        id: t.title.match(/^((?:CR|TC|SC|SF|SD|TR)-(?:[A-Z]+-)?\d+[a-z]?)/)?.[1] ?? t.title,
         title: t.title,
         tags: t.tags.filter((tag) => tag.startsWith('@FR-')).map((tag) => tag.slice(1)),
         ...this.verdict(t)
@@ -74,7 +74,7 @@ export default class TraceabilityReporter implements Reporter {
 
     const count = (v: Verdict) => rows.filter((r) => r.verdict === v).length
     const md = [
-      `# Traceability matrix — OpenCloud functional tests`,
+      `# Traceability matrix — OpenCloud functional system tests (E2E)`,
       ``,
       `Run: ${new Date().toISOString()}  `,
       `Tests: ${rows.length} — PASS ${count('PASS')}, FAIL ${count('FAIL')}, INCONCLUSIVE ${count('INCONCLUSIVE')}, SKIPPED ${count('SKIPPED')}, NOT RUN ${count('NOT RUN')}`,

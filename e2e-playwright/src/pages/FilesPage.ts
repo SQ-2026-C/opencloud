@@ -1,5 +1,8 @@
-import { expect, type Locator, type Page } from '@playwright/test'
+import { expect, type Download, type Locator, type Page } from '@playwright/test'
 import { ResourceNameModal } from './ResourceNameModal'
+import { ShareDialog } from './ShareDialog'
+
+type FileContextAction = 'download-file' | 'rename' | 'delete'
 
 /** Escape a value for use inside a CSS attribute selector in double quotes. */
 const attr = (value: string) => value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
@@ -10,7 +13,10 @@ export class FilesPage {
   readonly newFolderButton: Locator
   readonly createFolderInput: Locator
   readonly listFooter: Locator
+  readonly contextMenu: Locator
+  readonly notification: Locator
   readonly modal: ResourceNameModal
+  readonly shareDialog: ShareDialog
 
   constructor(
     readonly page: Page,
@@ -23,7 +29,10 @@ export class FilesPage {
     this.newFolderButton = page.locator('#new-folder-btn')
     this.createFolderInput = page.locator('#create-folder-input')
     this.listFooter = page.getByTestId('files-list-footer-info')
+    this.contextMenu = page.locator('div[id^="context-menu-drop"]')
+    this.notification = page.locator('.oc-notification-message-title')
     this.modal = new ResourceNameModal(page)
+    this.shareDialog = new ShareDialog(page)
   }
 
   /** A resource (tile or row) in the file list, by its exact name. */
@@ -34,6 +43,10 @@ export class FilesPage {
   /** The "⋮" context menu button of a resource (replaces the id built from the resource's UUID). */
   contextMenuTrigger(name: string): Locator {
     return this.page.locator(`[data-test-context-menu-resource-name="${attr(name)}"]`)
+  }
+
+  contextMenuAction(action: FileContextAction): Locator {
+    return this.contextMenu.locator(`button.oc-files-actions-${action}-trigger`)
   }
 
   async open() {
@@ -84,6 +97,42 @@ export class FilesPage {
     await this.modal.confirm()
     await this.expectResourceVisible(newName)
     await this.expectResourceAbsent(oldName)
+  }
+
+  // ---------- Resource actions ----------
+
+  async openResource(name: string) {
+    await this.resource(name).click()
+  }
+
+  async openContextMenu(name: string) {
+    await this.contextMenuTrigger(name).click()
+    await expect(this.contextMenu).toBeVisible()
+  }
+
+  async downloadResource(name: string): Promise<Download> {
+    await this.openContextMenu(name)
+    const [download] = await Promise.all([
+      this.page.waitForEvent('download'),
+      this.contextMenuAction('download-file').click()
+    ])
+    return download
+  }
+
+  /** Context menu › Delete: moves the resource to the trash bin (no confirmation dialog). */
+  async deleteResource(name: string) {
+    await this.openContextMenu(name)
+    await this.contextMenuAction('delete').click()
+  }
+
+  // ---------- Share ----------
+
+  async openShareDialog(name: string) {
+    await this.openContextMenu(name)
+    const shareItem = this.contextMenu.locator('button.oc-files-actions-show-shares-trigger')
+    await expect(shareItem).toBeVisible()
+    await shareItem.click()
+    await this.shareDialog.waitOpen()
   }
 
   // ---------- Assertions ----------
