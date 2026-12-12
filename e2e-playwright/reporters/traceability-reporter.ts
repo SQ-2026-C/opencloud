@@ -51,7 +51,7 @@ export default class TraceabilityReporter implements Reporter {
       .allTests()
       .filter((t) => t.tags.some((tag) => tag.startsWith('@FR-')))
       .map((t) => ({
-        id: t.title.match(/^((?:CR|TC|SC|SF|SD|TR)-\d+[a-z]?)/)?.[1] ?? t.title,
+        id: t.title.match(/^((?:CR|TC|SC|SF|SD|TR)-(?:[A-Z]+-)?\d+[a-z]?)/)?.[1] ?? t.title,
         title: t.title,
         tags: t.tags.filter((tag) => tag.startsWith('@FR-')).map((tag) => tag.slice(1)),
         ...this.verdict(t)

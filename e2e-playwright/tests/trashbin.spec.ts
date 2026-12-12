@@ -20,7 +20,7 @@ test.describe('F5 Trash bin', () => {
     trash = new TrashbinPage(page, config.user)
   })
 
-  test('TR-01 Deleted file leaves its folder and appears in the trash bin', { tag: ['@FR-14'] }, async ({ filesPage, testData, webdav }) => {
+  test('TR-01 Deleted file leaves its folder and appears in the trash bin', { tag: ['@FR-19'] }, async ({ filesPage, testData, webdav }) => {
     const file = testData.track(testData.name('tr01.txt'))
     await webdav.createFile(file, 'TR-01 content')
 
@@ -36,7 +36,7 @@ test.describe('F5 Trash bin', () => {
     await trash.expectResourceVisible(file)
   })
 
-  test('TR-02 Restored file returns to its original folder with the same content', { tag: ['@FR-15'] }, async ({ filesPage, testData, webdav }) => {
+  test('TR-02 Restored file returns to its original folder with the same content', { tag: ['@FR-20'] }, async ({ filesPage, testData, webdav }) => {
     const folder = await testData.seedFolder(testData.name('tr02-origin'))
     const fileName = testData.name('tr02.txt')
     const content = `TR-02 content ${Date.now()} ñandú`
@@ -65,7 +65,7 @@ test.describe('F5 Trash bin', () => {
     expect(await fs.readFile(await download.path(), 'utf8')).toBe(content)
   })
 
-  test('TR-03 Deleted folder is one trash entry and is restored with all its content', { tag: ['@FR-14', '@FR-15'] }, async ({ filesPage, testData, webdav }) => {
+  test('TR-03 Deleted folder is one trash entry and is restored with all its content', { tag: ['@FR-19', '@FR-20'] }, async ({ filesPage, testData, webdav }) => {
     const folder = await testData.seedFolder(testData.name('tr03-folder'))
     const subfolder = testData.name('tr03-sub')
     const file = testData.name('tr03.txt')
@@ -92,7 +92,7 @@ test.describe('F5 Trash bin', () => {
     await filesPage.expectResourceVisible(file)
   })
 
-  test('TR-04 Permanently deleted file leaves the trash bin and is not in Files', { tag: ['@FR-16'] }, async ({ filesPage, testData, webdav }) => {
+  test('TR-04 Permanently deleted file leaves the trash bin and is not in Files', { tag: ['@FR-21'] }, async ({ filesPage, testData, webdav }) => {
     const file = testData.track(testData.name('tr04.txt'))
     await webdav.createFile(file, 'TR-04 content')
 
@@ -113,7 +113,7 @@ test.describe('F5 Trash bin', () => {
     await filesPage.expectResourceAbsent(file)
   })
 
-  test('TR-05 A permanently deleted file cannot be restored (invalid transition Purged → restore)', { tag: ['@FR-16'] }, async ({ filesPage, testData, webdav }) => {
+  test('TR-05 A permanently deleted file cannot be restored (invalid transition Purged → restore)', { tag: ['@FR-21'] }, async ({ filesPage, testData, webdav }) => {
     const file = testData.track(testData.name('tr05.txt'))
     await webdav.createFile(file, 'TR-05 content')
 

@@ -19,7 +19,8 @@ export class WebDav {
     return `${config.baseURL}/remote.php/dav/files/${encodeURIComponent(config.user)}/${resourcePath}`
   }
 
-  private async headers() {
+  /** Bearer authorization of the logged-in user (also used by the OCS sharing helper). */
+  async headers() {
     if (!this.page.url().startsWith(config.baseURL)) {
       await this.page.goto('/')
     }
@@ -53,6 +54,17 @@ export class WebDav {
   async createFolder(name: string) {
     const res = await this.page.request.fetch(this.url(name), { method: 'MKCOL', headers: await this.headers() })
     expect(res.status(), `MKCOL ${name}`).toBe(201)
+  }
+
+  async uploadFile(name: string, content: string) {
+    const res = await this.page.request.fetch(this.url(name), { method: 'PUT', headers: await this.headers(), data: content })
+    expect([201, 204], `PUT ${name}`).toContain(res.status())
+  }
+
+  async readFile(name: string): Promise<string> {
+    const res = await this.page.request.fetch(this.url(name), { method: 'GET', headers: await this.headers() })
+    expect(res.status(), `GET ${name}`).toBe(200)
+    return res.text()
   }
 
   async createFile(name: string, content: string) {
