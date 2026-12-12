@@ -11,6 +11,8 @@ interface TestData {
   track(name: string): string
   /** Precondition: a folder that already exists (created via WebDAV, not via the UI). */
   seedFolder(name: string): Promise<string>
+  /** Precondition: a file that already exists (created via WebDAV, not via the UI). */
+  seedFile(name: string, content: string): Promise<string>
 }
 
 type Fixtures = {
@@ -54,6 +56,11 @@ export const test = base.extend<Fixtures, { systemCheck: { available: boolean; r
       seedFolder: async (name) => {
         created.add(name)
         await webdav.createFolder(name)
+        return name
+      },
+      seedFile: async (name, content) => {
+        created.add(name)
+        await webdav.createFile(name, content)
         return name
       }
     }
