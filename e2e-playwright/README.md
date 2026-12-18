@@ -21,6 +21,54 @@ Configuration (env vars, defaults in `src/config.ts`): `OC_BASE_URL`
 Outputs in `results/`: `traceability.md` / `.json` (requirement → test cases → verdicts),
 `junit.xml`, `html/` report, `artifacts/` (trace + screenshot of each failed test).
 
+## Fill isolated storage for fault-tolerance testing
+
+The PowerShell uploader is in `../tests/fault-tolerance-test/fill-storage.ps1`. Run it from the
+repository root after starting the isolated stack. It sends sequential WebDAV `PUT` requests using
+Basic Auth and leaves successful uploads in place.
+
+```powershell
+$env:OC_BASE_URL = "http://localhost:19200"
+& ".\tests\fault-tolerance-test\fill-storage.ps1"
+```
+
+Defaults are 4 MiB per file and at most 128 uploads. Override them with
+`FAULT_TEST_UPLOAD_SIZE_BYTES` and `FAULT_TEST_MAX_UPLOADS`. The script only allows the isolated
+target at `localhost:19200`; it refuses other hosts or ports. The username defaults to `admin`;
+the password defaults to `admin` (or `FAULT_TEST_ADMIN_PASSWORD` if set). Set `OC_USER` and
+`OC_PASSWORD` to override them. Use the same admin password configured when the isolated stack
+was first initialized.
+
+Each successful PUT is read back and checked against the uploaded bytes. This matters because
+the storage service can reject a write with HTTP 507 even when the WebDAV request reports success;
+the uploader stops if the file is missing or differs.
+
+## Probe the full-storage HTTP response with Playwright
+
+This one-request probe uses Playwright's API client against the isolated WebDAV frontend. Unlike
+the regular E2E suite, it does not run the authentication setup or purge existing `e2e-*` data.
+It measures the time until the upload response and checks that HTTP 507 arrives in under 200 ms.
+It also downloads an existing file, checking the HTTP status and completeness of the response.
+If the attempted upload unexpectedly succeeds, it checks that file and removes it only when the
+stored bytes match.
+
+Run it from the repository root:
+
+```powershell
+cd .\opencloud\e2e-playwright
+$env:OC_BASE_URL = "http://localhost:19200"
+$env:FAULT_TEST_DOWNLOAD_FILE = "e2e-<run-id>-fault-fill-062.bin"
+$env:FAULT_TEST_DOWNLOAD_EXPECTED_BYTES = "4194304"
+node .\scripts\probe-storage-full.mjs
+```
+
+Node and the Playwright package are needed on the host running the script, not inside OpenCloud.
+The target is restricted to `localhost:19200`. The default upload size is 4 MiB; override it with
+`FAULT_TEST_UPLOAD_SIZE_BYTES`. `FAULT_TEST_DOWNLOAD_FILE` must name an existing file in the
+user's root (for example one created by `fill-storage.ps1`); `FAULT_TEST_DOWNLOAD_EXPECTED_BYTES`
+is optional if the file size is not known. Credentials use `OC_USER` and `OC_PASSWORD`, with
+`FAULT_TEST_ADMIN_PASSWORD` as a password fallback.
+
 ## Structure
 
 | Path | Role |
@@ -33,6 +81,7 @@ Outputs in `results/`: `traceability.md` / `.json` (requirement → test cases �
 | `src/support/webdav.ts` | WebDAV helper used only for test data (seed / delete), never for verdicts |
 | `src/requirements.ts` | Requirement catalogue FR-01…FR-21, numbered and worded as in the delivery document (team-C-p3, section 3.2) |
 | `tests/auth.setup.ts` | Precondition: logs in once via UI, stores the session, purges old test data |
+| `../tests/fault-tolerance-test/fill-storage.ps1` | Opt-in sequential WebDAV uploader for the isolated fault-tolerance stack |
 | `tests/create-rename-folder.spec.ts` | Test cases CR-01…CR-05 (as in the delivery document), TC-07…TC-10, scenarios SC-01, SC-02 |
 | `tests/user-share-tests.spec.ts` | F3 Share with users: test cases SF-01…SF-08 |
 | `tests/trashbin.spec.ts` | F5 Trash bin: test cases TR-01…TR-05 |
