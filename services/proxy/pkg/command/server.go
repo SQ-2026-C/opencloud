@@ -335,9 +335,13 @@ func loadMiddlewares(logger log.Logger, cfg *config.Config,
 
 	if cfg.EnableBasicAuth {
 		logger.Warn().Msg("basic auth enabled, use only for testing or development")
+		if cfg.BasicAuthCacheTTL > 0 {
+			logger.Info().Dur("ttl", cfg.BasicAuthCacheTTL).Msg("basic auth cache enabled")
+		}
 		authenticators = append(authenticators, middleware.BasicAuthenticator{
 			Logger:       logger,
 			UserProvider: userProvider,
+			Cache:        middleware.NewBasicAuthCache(cfg.BasicAuthCacheTTL, 10000),
 		})
 	}
 

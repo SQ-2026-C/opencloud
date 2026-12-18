@@ -14,6 +14,8 @@ type BasicAuthenticator struct {
 	UserProvider  backend.UserBackend
 	UserCS3Claim  string
 	UserOIDCClaim string
+	// Cache, if not nil, keeps successful verifications for a short time (see BasicAuthCache).
+	Cache *BasicAuthCache
 }
 
 // Authenticate implements the authenticator interface to authenticate requests via basic auth.
@@ -30,14 +32,19 @@ func (m BasicAuthenticator) Authenticate(r *http.Request) AuthenticationResult {
 		return NotApplicable()
 	}
 
-	user, _, err := m.UserProvider.Authenticate(r.Context(), login, password)
-	if err != nil {
-		m.Logger.Error().
-			Err(err).
-			Str("authenticator", "basic").
-			Str("path", r.URL.Path).
-			Msg("failed to authenticate request")
-		return FailedWithErr(err)
+	user := m.Cache.Get(login, password)
+	if user == nil {
+		u, _, err := m.UserProvider.Authenticate(r.Context(), login, password)
+		if err != nil {
+			m.Logger.Error().
+				Err(err).
+				Str("authenticator", "basic").
+				Str("path", r.URL.Path).
+				Msg("failed to authenticate request")
+			return FailedWithErr(err)
+		}
+		user = u
+		m.Cache.Set(login, password, user)
 	}
 
 	// fake oidc claims

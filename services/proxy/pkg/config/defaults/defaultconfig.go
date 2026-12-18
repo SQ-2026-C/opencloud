@@ -109,6 +109,7 @@ func DefaultConfig() *config.Config {
 			Groups:      "groups",
 		},
 		EnableBasicAuth:               false,
+		BasicAuthCacheTTL:             0,
 		InsecureBackends:              false,
 		CSPConfigFileLocation:         "",
 		CSPConfigFileOverrideLocation: "",
