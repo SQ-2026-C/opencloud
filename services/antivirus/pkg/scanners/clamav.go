@@ -1,10 +1,12 @@
 package scanners
 
 import (
+	"context"
 	"fmt"
 	"time"
 
 	"github.com/dutchcoders/go-clamd"
+	"github.com/opencloud-eu/opencloud/services/antivirus/pkg/config"
 )
 
 // NewClamAV returns a Scanner talking to clamAV via socket
@@ -59,4 +61,19 @@ func (s ClamAV) Scan(in Input) (Result, error) {
 			ScanTime:    time.Now(),
 		}, nil
 	}
+}
+
+func init() {
+	Register(config.ScannerTypeClamAV, Registration{
+		New: func(cfg config.Scanner) (Backend, error) {
+			s, err := NewClamAV(cfg.ClamAV.Socket, cfg.ClamAV.Timeout)
+			if err != nil {
+				return nil, err
+			}
+			return s, nil
+		},
+		Ready: func(ctx context.Context, cfg config.Scanner) error {
+			return clamd.NewClamd(cfg.ClamAV.Socket).Ping()
+		},
+	})
 }

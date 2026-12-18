@@ -1,9 +1,12 @@
 package scanners
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/opencloud-eu/opencloud/pkg/checks"
+	"github.com/opencloud-eu/opencloud/services/antivirus/pkg/config"
 	"net"
 	"net/http"
 	"net/url"
@@ -69,4 +72,23 @@ func (s HTTP) Scan(in Input) (Result, error) {
 		Description: v.Description,
 		ScanTime:    time.Now(),
 	}, nil
+}
+
+func init() {
+	Register(config.ScannerTypeHTTP, Registration{
+		New: func(cfg config.Scanner) (Backend, error) {
+			s, err := NewHTTP(cfg.HTTP.URL, cfg.ICAP.Timeout)
+			if err != nil {
+				return nil, err
+			}
+			return s, nil
+		},
+		Ready: func(ctx context.Context, cfg config.Scanner) error {
+			u, err := url.Parse(cfg.HTTP.URL)
+			if err != nil {
+				return err
+			}
+			return checks.NewTCPCheck(u.Host)(ctx)
+		},
+	})
 }

@@ -41,18 +41,7 @@ type Scanner interface {
 
 // NewAntivirus returns a service implementation for Service.
 func NewAntivirus(cfg *config.Config, logger log.Logger, tracerProvider trace.TracerProvider) (Antivirus, error) {
-	var scanner Scanner
-	var err error
-	switch cfg.Scanner.Type {
-	default:
-		return Antivirus{}, fmt.Errorf("unknown av scanner: '%s'", cfg.Scanner.Type)
-	case config.ScannerTypeClamAV:
-		scanner, err = scanners.NewClamAV(cfg.Scanner.ClamAV.Socket, cfg.Scanner.ClamAV.Timeout)
-	case config.ScannerTypeICap:
-		scanner, err = scanners.NewICAP(cfg.Scanner.ICAP.URL, cfg.Scanner.ICAP.Service, cfg.Scanner.ICAP.Timeout)
-	case config.ScannerTypeHTTP:
-		scanner, err = scanners.NewHTTP(cfg.Scanner.HTTP.URL, cfg.Scanner.HTTP.Timeout)
-	}
+	scanner, err := scanners.New(cfg.Scanner)
 	if err != nil {
 		return Antivirus{}, err
 	}

@@ -2,17 +2,14 @@ package debug
 
 import (
 	"context"
-	"errors"
 	"net/http"
-	"net/url"
-
-	"github.com/dutchcoders/go-clamd"
 
 	"github.com/opencloud-eu/opencloud/pkg/checks"
 	"github.com/opencloud-eu/opencloud/pkg/handlers"
 	"github.com/opencloud-eu/opencloud/pkg/nats"
 	"github.com/opencloud-eu/opencloud/pkg/service/debug"
 	"github.com/opencloud-eu/opencloud/pkg/version"
+	"github.com/opencloud-eu/opencloud/services/antivirus/pkg/scanners"
 )
 
 // Server initializes the debug service and server.
@@ -28,25 +25,7 @@ func Server(opts ...Option) (*http.Server, error) {
 		WithLogger(options.Logger).
 		WithCheck("nats reachability", checks.NewNatsCheck(options.Config.Events.Endpoint, secureOption, nats.Auth(options.Config.Events.AuthUsername, options.Config.Events.AuthPassword))).
 		WithCheck("antivirus reachability", func(ctx context.Context) error {
-			cfg := options.Config
-			switch cfg.Scanner.Type {
-			default:
-				return errors.New("no antivirus configured")
-			case "clamav":
-				return clamd.NewClamd(cfg.Scanner.ClamAV.Socket).Ping()
-			case "icap":
-				u, err := url.Parse(cfg.Scanner.ICAP.URL)
-				if err != nil {
-					return err
-				}
-				return checks.NewTCPCheck(u.Host)(ctx)
-			case "http":
-				u, err := url.Parse(cfg.Scanner.HTTP.URL)
-				if err != nil {
-					return err
-				}
-				return checks.NewTCPCheck(u.Host)(ctx)
-			}
+			return scanners.Ready(ctx, options.Config.Scanner)
 		})
 
 	return debug.NewService(

@@ -9,6 +9,9 @@ import (
 	"regexp"
 	"time"
 
+	"github.com/opencloud-eu/opencloud/pkg/checks"
+	"github.com/opencloud-eu/opencloud/services/antivirus/pkg/config"
+
 	"github.com/opencloud-eu/reva/v3/pkg/mime"
 
 	ic "github.com/opencloud-eu/icap-client"
@@ -109,4 +112,23 @@ func (s ICAP) Scan(in Input) (Result, error) {
 	result.Description = res.ContentResponse.Status
 
 	return result, nil
+}
+
+func init() {
+	Register(config.ScannerTypeICap, Registration{
+		New: func(cfg config.Scanner) (Backend, error) {
+			s, err := NewICAP(cfg.ICAP.URL, cfg.ICAP.Service, cfg.ICAP.Timeout)
+			if err != nil {
+				return nil, err
+			}
+			return s, nil
+		},
+		Ready: func(ctx context.Context, cfg config.Scanner) error {
+			u, err := url.Parse(cfg.ICAP.URL)
+			if err != nil {
+				return err
+			}
+			return checks.NewTCPCheck(u.Host)(ctx)
+		},
+	})
 }
