@@ -40,6 +40,12 @@ func Server(opts ...Option) (*http.Server, error) {
 					return err
 				}
 				return checks.NewTCPCheck(u.Host)(ctx)
+			case "http":
+				u, err := url.Parse(cfg.Scanner.HTTP.URL)
+				if err != nil {
+					return err
+				}
+				return checks.NewTCPCheck(u.Host)(ctx)
 			}
 		})
 

@@ -22,13 +22,14 @@ With:
 
 ### Antivirus Scanner Type
 
-The antivirus service currently supports [ICAP](https://tools.ietf.org/html/rfc3507) and [ClamAV](http://www.clamav.net/index.html) as antivirus scanners.
+The antivirus service currently supports [ICAP](https://tools.ietf.org/html/rfc3507) , [ClamAV](http://www.clamav.net/index.html) y [http](http://127.0.0.1/scan)  as antivirus scanners.
 The `ANTIVIRUS_SCANNER_TYPE` environment variable is used to select the scanner.
 The detailed configuration for each scanner heavily depends on the scanner type selected.
 See the environment variables for more details.
 
   -   For `icap`, only scanners using the `X-Infection-Found` header are currently supported.
   -   For `clamav` only local sockets can currently be configured.
+  -   For `http`  send file using POST to ANTIVIRUS_HTTP_URL and wait for JSON {"infected": bool, "description": string}
 
 ### Maximum Scan Size
 

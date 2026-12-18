@@ -45,6 +45,10 @@ func DefaultConfig() *config.Config {
 				Service: "avscan",
 				Timeout: 5 * time.Minute,
 			},
+			HTTP: config.HTTP{
+				URL:     "http://127.0.0.1:8000/scan",
+				Timeout: 5 * time.Minute,
+			},
 		},
 	}
 }
