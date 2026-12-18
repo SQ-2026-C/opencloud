@@ -45,10 +45,11 @@ the uploader stops if the file is missing or differs.
 
 ## Probe the full-storage HTTP response with Playwright
 
-This one-request probe uses Playwright's API client against the isolated WebDAV frontend. Unlike
+This probe uses Playwright's API client against the isolated WebDAV frontend. Unlike
 the regular E2E suite, it does not run the authentication setup or purge existing `e2e-*` data.
 It measures the time until the upload response and checks that HTTP 507 arrives in under 200 ms.
-It also downloads an existing file, checking the HTTP status and completeness of the response.
+It also downloads each listed existing file, checking the HTTP status and completeness of every
+response; the result reports the successful downloads as a fraction and percentage.
 If the attempted upload unexpectedly succeeds, it checks that file and removes it only when the
 stored bytes match.
 
@@ -57,17 +58,17 @@ Run it from the repository root:
 ```powershell
 cd .\opencloud\e2e-playwright
 $env:OC_BASE_URL = "http://localhost:19200"
-$env:FAULT_TEST_DOWNLOAD_FILE = "e2e-<run-id>-fault-fill-062.bin"
+$env:FAULT_TEST_DOWNLOAD_FILES = "e2e-<run-id>-fault-fill-001.bin;e2e-<run-id>-fault-fill-010.bin;e2e-<run-id>-fault-fill-062.bin"
 $env:FAULT_TEST_DOWNLOAD_EXPECTED_BYTES = "4194304"
 node .\scripts\probe-storage-full.mjs
 ```
 
 Node and the Playwright package are needed on the host running the script, not inside OpenCloud.
 The target is restricted to `localhost:19200`. The default upload size is 4 MiB; override it with
-`FAULT_TEST_UPLOAD_SIZE_BYTES`. `FAULT_TEST_DOWNLOAD_FILE` must name an existing file in the
-user's root (for example one created by `fill-storage.ps1`); `FAULT_TEST_DOWNLOAD_EXPECTED_BYTES`
-is optional if the file size is not known. Credentials use `OC_USER` and `OC_PASSWORD`, with
-`FAULT_TEST_ADMIN_PASSWORD` as a password fallback.
+`FAULT_TEST_UPLOAD_SIZE_BYTES`. `FAULT_TEST_DOWNLOAD_FILES` is a semicolon-separated list of
+existing filenames in the user's root (for example files created by `fill-storage.ps1`);
+`FAULT_TEST_DOWNLOAD_EXPECTED_BYTES` is optional and applies to each listed file. Credentials use
+`OC_USER` and `OC_PASSWORD`, with `FAULT_TEST_ADMIN_PASSWORD` as a password fallback.
 
 ## Structure
 
