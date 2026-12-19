@@ -16,7 +16,8 @@ const (
 	// ScannerTypeICap defines that icap is used
 	ScannerTypeICap ScannerType = "icap"
 	// ScannerTypeHTTP define que http is used
-	ScannerTypeHTTP ScannerType = "http"
+	ScannerTypeHTTP    ScannerType = "http"
+	ScannerTypeCommand ScannerType = "command"
 )
 
 // MaxScanSizeMode defines the mode of handling files that exceed the maximum scan size
@@ -79,9 +80,10 @@ type Events struct {
 type Scanner struct {
 	Type ScannerType `yaml:"type" env:"ANTIVIRUS_SCANNER_TYPE" desc:"The antivirus scanner to use. Supported values are 'clamav', 'icap' and  'http'." introductionVersion:"1.0.0"`
 
-	ClamAV ClamAV // only if Type == clamav
-	ICAP   ICAP   // only if Type == icap
-	HTTP   HTTP   // Only if Type == http
+	ClamAV  ClamAV  // only if Type == clamav
+	ICAP    ICAP    // only if Type == icap
+	HTTP    HTTP    // Only if Type == http
+	Command Command // Only if Type == command
 }
 
 // ClamAV provides configuration option for clamav
@@ -101,4 +103,10 @@ type ICAP struct {
 type HTTP struct {
 	Timeout time.Duration `yaml:"scan_timeout" env:"ANTIVIRUS_HTTP_SCAN_TIMEOUT" desc:"Scan timeout for the HTTP client. Defaults to '5m' (5 minutes). See the Environment Variable Types description for more details." introductionVersion:"1.0.0"`
 	URL     string        `yaml:"url" env:"ANTIVIRUS_HTTP_URL" desc:"URL of the HTTP server." introductionVersion:"1.0.0"`
+}
+
+// Command provides configuration options for the command scanner.
+type Command struct {
+	Path    string        `yaml:"path" env:"ANTIVIRUS_COMMAND_PATH" desc:"Path of the executable that scans the file read from stdin. Exit code 0 means clean, 1 means infected." introductionVersion:"1.0.0"`
+	Timeout time.Duration `yaml:"scan_timeout" env:"ANTIVIRUS_COMMAND_SCAN_TIMEOUT" desc:"Scan timeout for the command scanner. Defaults to '5m' (5 minutes). See the Environment Variable Types description for more details." introductionVersion:"1.0.0"`
 }

@@ -49,6 +49,9 @@ func DefaultConfig() *config.Config {
 				URL:     "http://127.0.0.1:8000/scan",
 				Timeout: 5 * time.Minute,
 			},
+			Command: config.Command{
+				Timeout: 5 * time.Minute,
+			},
 		},
 	}
 }
